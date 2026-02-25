@@ -7,7 +7,7 @@
 
 **ssmpower** provides power analysis and sample size planning for Structural Summary Method (SSM) analyses of circumplex data. It implements the methods described in:
 
-> Gilbert, K. J. (2025). Powering the circumplex: A practical guide to sample size for the structural summary method.
+> Gilbert, K. J. (2026). Powering the circumplex: A practical guide to sample size for the structural summary method. *Assessment*.
 
 ## Installation
 ```r
@@ -60,11 +60,9 @@ Based on Zimmermann & Wright (2017):
 | Single sample | Elevation | 7064 | 234 | 39 |
 | Two groups (per group) | Amplitude | 264 | 104 | 50 |
 
-## NEW: Displacement Power Analysis (Study 2)
+## Displacement Power Analysis
 
-Version 1.1.0 adds power analysis for angular displacement (θ). The key insight:
-
-**Displacement precision depends on amplitude:**
+Displacement precision depends critically on amplitude:
 
 $$SE(\delta) = \frac{31°}{a \times \sqrt{n}}$$
 
@@ -74,37 +72,47 @@ When amplitude is low (< 0.15), displacement becomes unreliable regardless of sa
 ssm_sample_size_displacement(delta_diff = 30, amplitude = 0.25)
 #> n = 54 per group
 
+# Unequal groups (75/25 clinical vs community split)
+ssm_sample_size_displacement_diff(delta_diff = 30, amplitude = 0.25, ratio = 3)
+
 # Precision reference table
 ssm_displacement_precision_table()
 ```
 
-### Sample Sizes for Displacement (80% Power, Two-Group)
+### Sample Sizes for Displacement (80% Power, Per Group, Equal Groups)
 
-| Amplitude | Δδ = 20° | Δδ = 30° | Δδ = 45° |
-|-----------|----------|----------|----------|
-| 0.20      | 188      | 84       | 38       |
-| 0.25      | 120      | 54       | 24       |
-| 0.30      | 84       | 38       | 17       |
+| Amplitude | Δδ = 20° | Δδ = 22.5° | Δδ = 30° | Δδ = 45° |
+|-----------|----------|------------|----------|----------|
+| 0.15      | 1677     | 1325       | 745      | 332      |
+| 0.20      | 943      | 745        | 419      | 187      |
+| 0.25      | 604      | 477        | 269      | 120      |
+| 0.30      | 419      | 332        | 187      | 84       |
+| 0.40      | 236      | 187        | 105      | 47       |
+| 0.50      | 151      | 120        | 68       | 30       |
 
 ## Main Functions
 
-### Amplitude & Elevation (Study 1)
+### Amplitude & Elevation
 
 | Function | Purpose |
 |----------|---------|
-| `ssm_power_amplitude()` | Calculate power for amplitude tests |
-| `ssm_power_elevation()` | Calculate power for elevation tests |
-| `ssm_sample_size_amplitude()` | Determine N for amplitude tests |
-| `ssm_sample_size_elevation()` | Determine N for elevation tests |
+| `ssm_power_amplitude()` | Power for amplitude tests |
+| `ssm_power_elevation()` | Power for elevation tests |
+| `ssm_sample_size_amplitude()` | Sample size for amplitude tests |
+| `ssm_sample_size_elevation()` | Sample size for elevation tests |
 | `ssm_power_amplitude_diff()` | Power for two-group amplitude comparisons |
-| `ssm_sample_size_amplitude_diff()` | Sample size for two-group comparisons |
+| `ssm_power_elevation_diff()` | Power for two-group elevation comparisons |
+| `ssm_sample_size_amplitude_diff()` | Sample size for two-group amplitude |
+| `ssm_sample_size_elevation_diff()` | Sample size for two-group elevation |
 
-### Displacement (Study 2)
+### Displacement
 
 | Function | Purpose |
 |----------|---------|
-| `ssm_power_displacement()` | Power for displacement comparisons |
-| `ssm_sample_size_displacement()` | Sample size for displacement tests |
+| `ssm_power_displacement()` | Power for displacement comparisons (equal groups) |
+| `ssm_power_displacement_diff()` | Power for displacement comparisons (unequal groups) |
+| `ssm_sample_size_displacement()` | Sample size for displacement (equal groups) |
+| `ssm_sample_size_displacement_diff()` | Sample size for displacement (unequal groups) |
 | `ssm_displacement_precision_table()` | SE reference by amplitude × n |
 
 ### Utilities
@@ -112,18 +120,21 @@ ssm_displacement_precision_table()
 | Function | Purpose |
 |----------|---------|
 | `ssm_analyze()` | Full SSM analysis with bootstrap CIs |
-| `ssm_sample_size_guide()` | Print quick reference table |
+| `ssm_parameters()` | Calculate SSM parameters from octant scores |
+| `ssm_sample_size_guide()` | Quick reference table |
+| `ssm_effect_label()` | Interpret effect size magnitude |
+| `ssm_power_table()` | Generate power tables |
 | `run_app()` | Launch interactive Shiny calculator |
 
 ## Citation
 
 If you use this package, please cite:
 ```
-Gilbert, K. J. (2025). Powering the circumplex: A practical guide to sample 
-size for the structural summary method.
+Gilbert, K. J. (2026). Powering the circumplex: A practical guide to sample
+size for the structural summary method. Assessment.
 
-Gilbert, K. J. (2025). ssmpower: Power Analysis for the Structural Summary 
-Method. R package version 1.1.0. https://github.com/kimberlyjg/ssmpower
+Gilbert, K. J. (2026). ssmpower: Power Analysis for the Structural Summary
+Method. R package version 1.2.0. https://github.com/kimberlyjg/ssmpower
 ```
 
 ## References
