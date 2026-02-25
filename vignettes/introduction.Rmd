@@ -6,7 +6,6 @@ vignette: >
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
-
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
@@ -27,18 +26,15 @@ based on:
 - Cohen (1988, 1992) - Power analysis framework
 
 ## Installation
-
 ```{r install, eval = FALSE}
 # Install from GitHub
-remotes::install_github("yourusername/ssmpower")
+remotes::install_github("kimberlyjg/ssmpower")
 ```
-
 ```{r load}
 library(ssmpower)
 ```
 
 ## Quick Start
-
 ```{r quickstart}
 # How much power do I have?
 ssm_power_amplitude(effect = 0.15, n = 100)
@@ -64,7 +60,6 @@ From Zimmermann & Wright (2017), based on 433 published SSM analyses:
 ### Single-Sample Tests
 
 Test whether amplitude or elevation differs from zero:
-
 ```{r power-single}
 # Power for medium amplitude effect with n = 100
 ssm_power_amplitude(effect = 0.16, n = 100)
@@ -76,7 +71,6 @@ ssm_power_elevation(effect = 0.11, n = 200)
 ### Two-Group Comparisons
 
 Test whether amplitude or elevation differs between groups:
-
 ```{r power-two}
 # Power to detect medium amplitude difference, 100 per group
 ssm_power_amplitude_diff(effect = 0.16, n1 = 100, n2 = 100)
@@ -85,10 +79,25 @@ ssm_power_amplitude_diff(effect = 0.16, n1 = 100, n2 = 100)
 ssm_power_amplitude_diff(effect = 0.16, n1 = 150, n2 = 75)
 ```
 
+### Displacement Comparisons
+
+Test whether two groups differ in *where* their profiles peak on the circumplex.
+Displacement precision depends critically on amplitude --- see `vignette("displacement")`
+for full details.
+```{r power-displacement}
+# Power to detect 30-degree difference, amplitude = 0.25, n = 200 per group
+ssm_power_displacement(delta_diff = 30, amplitude = 0.25, n = 200)
+
+# Required sample size for a 45-degree difference
+ssm_sample_size_displacement(delta_diff = 45, amplitude = 0.25)
+
+# Displacement precision reference table
+ssm_displacement_precision_table()
+```
+
 ## Sample Size Calculation
 
 ### Single-Sample Tests
-
 ```{r ss-single}
 # Sample size for 80% power to detect medium amplitude
 ssm_sample_size_amplitude(effect = 0.16, power = 0.80)
@@ -98,7 +107,6 @@ ssm_sample_size_elevation(effect = 0.02, power = 0.90)
 ```
 
 ### Two-Group Comparisons
-
 ```{r ss-two}
 # Per-group sample size for medium amplitude difference
 ssm_sample_size_amplitude_diff(effect = 0.16, power = 0.80)
@@ -107,10 +115,18 @@ ssm_sample_size_amplitude_diff(effect = 0.16, power = 0.80)
 ssm_sample_size_amplitude_diff(effect = 0.16, power = 0.80, ratio = 2)
 ```
 
+### Displacement Comparisons
+```{r ss-displacement}
+# Per-group sample size for 30-degree displacement difference
+ssm_sample_size_displacement(delta_diff = 30, amplitude = 0.25, power = 0.80)
+
+# Unequal groups (3:1 allocation for clinical vs community)
+ssm_sample_size_displacement_diff(delta_diff = 30, amplitude = 0.25, ratio = 3)
+```
+
 ## Power Tables
 
 Generate tables for study planning:
-
 ```{r power-table}
 ssm_power_table(
   effects = c(0.10, 0.15, 0.20, 0.25),
@@ -122,7 +138,6 @@ ssm_power_table(
 ## Power Curves
 
 Visualize how power changes with sample size:
-
 ```{r power-curve, message = FALSE}
 library(ggplot2)
 
@@ -143,7 +158,7 @@ ggplot(power_data, aes(x = n, y = power, color = factor(effect))) +
   scale_color_brewer(palette = "Set1", name = "Amplitude") +
   labs(
     title = "Power Curves for SSM Amplitude Tests",
-    subtitle = "One-sided test, α = .05",
+    subtitle = "One-sided test, alpha = .05",
     x = "Sample Size (N)",
     y = "Statistical Power"
   ) +
@@ -154,7 +169,6 @@ ggplot(power_data, aes(x = n, y = power, color = factor(effect))) +
 
 For real data, use `ssm_analyze()` to get parameter estimates, bootstrap CIs, 
 and post-hoc power:
-
 ```{r analyze}
 # Simulate example data
 set.seed(42)
@@ -171,7 +185,7 @@ octants <- matrix(NA, nrow = n, ncol = 8)
 for (i in 1:8) {
   octants[, i] <- rnorm(n, mean = 3, sd = 1) +
     0.4 * lpfs +                           # Elevation effect
-    0.2 * lpfs * cos(angles_rad[i] - pi/2) # Amplitude effect at 90°
+    0.2 * lpfs * cos(angles_rad[i] - pi/2) # Amplitude effect at 90 degrees
 }
 
 # Run analysis
@@ -197,26 +211,45 @@ $$\text{Elevation} = \frac{1}{m} \sum_{i=1}^{m} r_i$$
 
 ### Power Functions
 
-For testing $H_0: a = 0$ vs $H_1: a > 0$:
+For testing $H_0: a = 0$ vs $H_1: a > 0$ (amplitude):
 
 $$\text{Power} = \Phi\left(\frac{a \sqrt{n}}{k} - z_{1-\alpha}\right)$$
 
-For sample size calculation:
+For sample size (amplitude and elevation):
 
 $$n = \left[\frac{k(z_{1-\alpha} + z_{1-\beta})}{a}\right]^2$$
 
-Where:
+Where $k$ = 0.41 for amplitude, 0.60 for elevation.
 
-- $a$ = expected amplitude (or elevation)
-- $n$ = sample size
-- $k$ = scaling constant (0.41 for amplitude, 0.60 for elevation)
-- $\alpha$ = significance level
-- $\Phi$ = standard normal CDF
+### Displacement Precision (Gilbert, 2025)
+
+Standard error of displacement depends inversely on amplitude:
+
+$$SE(\delta) = \frac{k_\delta}{a \times \sqrt{n}}$$
+
+where $k_\delta \approx 31°$.
+
+For two-group displacement comparisons, required sample size per group:
+
+$$n = \frac{2 \times (k_\delta / a)^2 \times (z_\alpha + z_\beta)^2}{\Delta\delta^2}$$
+
+## Vignettes
+
+For more details, see:
+
+- `vignette("displacement")` --- Displacement power analysis (the critical role of amplitude)
+- `vignette("two-group")` --- Two-group comparison designs  
+- `vignette("worked-example")` --- Complete workflow from planning to reporting
+- `vignette("power-curves")` --- Visualizing power across conditions
+- `vignette("simulation-validation")` --- Monte Carlo validation of the formulas
 
 ## References
 
 Cohen, J. (1988). *Statistical power analysis for the behavioral sciences* (2nd ed.). 
 Lawrence Erlbaum.
+
+Gilbert, K. J. (2025). Powering the circumplex: A practical guide to sample size
+for the structural summary method. *Assessment*.
 
 Gurtman, M. B. (1992). Construct validity of interpersonal personality measures: 
 The interpersonal circumplex as a nomological net. *Journal of Personality and 

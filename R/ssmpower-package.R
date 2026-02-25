@@ -10,13 +10,18 @@
 #' - [ssm_power_elevation()]: Power for single-sample elevation test
 #' - [ssm_power_amplitude_diff()]: Power for two-group amplitude comparison
 #' - [ssm_power_elevation_diff()]: Power for two-group elevation comparison
+#' - [ssm_power_displacement()]: Power for two-group displacement comparison
+#' - [ssm_power_displacement_diff()]: Power for displacement comparison (unequal groups)
 #'
 #' **Sample Size Planning:**
 #' - [ssm_sample_size_amplitude()]: Required n for amplitude test
 #' - [ssm_sample_size_elevation()]: Required n for elevation test
 #' - [ssm_sample_size_amplitude_diff()]: Required n per group for amplitude comparison
 #' - [ssm_sample_size_elevation_diff()]: Required n per group for elevation comparison
+#' - [ssm_sample_size_displacement()]: Required n per group for displacement comparison
+#' - [ssm_sample_size_displacement_diff()]: Required n for displacement (unequal groups)
 #' - [ssm_sample_size_guide()]: Quick reference table
+#' - [ssm_displacement_precision_table()]: Displacement SE reference table
 #'
 #' **Analysis:**
 #' - [ssm_parameters()]: Calculate SSM parameters from octant scores
@@ -31,8 +36,11 @@
 #' The package uses empirically-derived scaling constants for standard errors:
 #' - Amplitude: k = 0.41
 #' - Elevation: k = 0.60
+#' - Displacement: k_delta = 31 degrees
 #'
-#' These were derived from bootstrap simulations with N = 1,099 participants.
+#' These were derived from bootstrap simulations with N = 1,099 participants
+#' (amplitude and elevation) and validated across 9 independent analyses
+#' totaling N = 2,106 (displacement).
 #'
 #' @section Effect Size Benchmarks:
 #' From Zimmermann & Wright (2017), based on 433 published SSM analyses:
@@ -47,7 +55,18 @@
 #' - Medium (50th percentile): 0.11
 #' - Large (75th percentile): 0.27
 #'
+#' @section Displacement Power Analysis:
+#' Displacement precision depends inversely on amplitude:
+#' \deqn{SE(\delta) = k_\delta / (a \times \sqrt{n})}
+#'
+#' When amplitude is low (< 0.10), displacement becomes essentially
+#' indeterminate regardless of sample size. See \code{vignette("displacement")}
+#' for details and worked examples.
+#'
 #' @references
+#' Gilbert, K. J. (2025). Powering the circumplex: A practical guide to
+#' sample size for the structural summary method. \emph{Assessment}.
+#'
 #' Zimmermann, J., & Wright, A. G. C. (2017). Beyond description in
 #' interpersonal construct validation: Methodological advances in the
 #' circumplex Structural Summary Approach. *Assessment, 24*, 3-23.
