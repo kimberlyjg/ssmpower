@@ -1,19 +1,14 @@
 # ssmpower: Power Analysis for the Structural Summary Method
-<!-- badges: start -->
-[![R-CMD-check](https://github.com/kimberlyjg/ssmpower/workflows/R-CMD-check/badge.svg)](https://github.com/kimberlyjg/ssmpower/actions)
-<!-- badges: end -->
 
-> **Amplitude planning notice · December 29, 2026**
+> **Review notice, December 30, 2026.** Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
 >
-> Please pause use of the amplitude power and sample size estimates in ssmpower and the Shiny calculator. For a single-sample test of zero amplitude, the current method can overestimate power and underestimate the required sample size. I am also checking the two-group amplitude calculations and recommend setting those estimates aside as a precaution. If you used either calculation to plan a study, please revisit your target sample size and expected power before relying on that plan.
-
-As of December 30, the GitHub version blocks both amplitude calculations. Earlier installations can still return estimates. Elevation and displacement calculations remain available.
+> The original single-sample amplitude method can overestimate power and underestimate sample size. Two-group estimates are under review. Revisit any study plans that used either method. Older installations can still return these estimates. Elevation describes a different feature of the profile.
 
 ## Overview
 
 **ssmpower** provides power analysis and sample size planning for Structural Summary Method (SSM) analyses of circumplex data. It implements the methods described in:
 
-> Gilbert, K. J. (2026). Powering the circumplex: A practical guide to sample size for the structural summary method. *Assessment*.
+> Gilbert, K. J. (2026). Powering the circumplex: A practical guide to sample size for the structural summary method. *Assessment*. https://doi.org/10.1177/10731911261444969
 
 ## Installation
 ```r
@@ -42,11 +37,13 @@ run_app()
 
 ## Interactive Web App
 
-Don't want to install R? Use the **free online calculator**:
+The hosted calculator may differ from this GitHub version. Check the test direction and assumptions before use.
 
 🌐 **https://kjgilbert01.shinyapps.io/shiny/**
 
 ## Effect Size Benchmarks
+
+Amplitude benchmarks are descriptive only. Two-group effects refer to differences between groups.
 
 Based on Zimmermann & Wright (2017):
 
@@ -57,7 +54,7 @@ Based on Zimmermann & Wright (2017):
 
 ## Displacement Power Analysis
 
-Displacement precision depends critically on amplitude:
+Use the shortest angular difference (up to 180 degrees). Displacement precision depends critically on amplitude:
 
 $$SE(\delta) = \frac{31°}{a \times \sqrt{n}}$$
 
@@ -114,22 +111,26 @@ ssm_displacement_precision_table()
 
 | Function | Purpose |
 |----------|---------|
-| `ssm_analyze()` | Full SSM analysis with bootstrap CIs |
+| `ssm_analyze()` | Descriptive estimates and elevation interval |
 | `ssm_parameters()` | Calculate SSM parameters from octant scores |
 | `ssm_sample_size_guide()` | Elevation reference table |
 | `ssm_effect_label()` | Interpret effect size magnitude |
 | `ssm_power_table()` | Elevation tables only (specify type = "elevation") |
-| `run_app()` | Launch interactive Shiny calculator |
+| `run_app()` | Launch local elevation calculator |
+
+## Historical analyses
+
+The five scripts in `inst/` preserve the original work. Some call paused functions and will stop. The scaling-constant demonstration uses simulated data. See [NEWS](https://github.com/kimberlyjg/ssmpower/blob/main/NEWS.md) for changes and limitations.
 
 ## Citation
 
 If you use this package, please cite:
 ```
 Gilbert, K. J. (2026). Powering the circumplex: A practical guide to sample
-size for the structural summary method. Assessment.
+size for the structural summary method. Assessment. https://doi.org/10.1177/10731911261444969
 
 Gilbert, K. J. (2026). ssmpower: Power Analysis for the Structural Summary
-Method. R package version 1.2.0. https://github.com/kimberlyjg/ssmpower
+Method. R package version 1.2.0.9002. https://github.com/kimberlyjg/ssmpower
 ```
 
 ## References

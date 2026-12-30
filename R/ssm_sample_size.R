@@ -19,6 +19,8 @@ ssm_sample_size_amplitude <- function(effect, power = 0.80, alpha = 0.05,
 #'
 #' Calculates sample size needed to achieve target power for elevation test
 #'
+#' Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
+#'
 #' @param effect Expected absolute elevation
 #' @param power Target power (default: 0.80)
 #' @param alpha Significance level (default: 0.05)
@@ -33,8 +35,11 @@ ssm_sample_size_amplitude <- function(effect, power = 0.80, alpha = 0.05,
 #' @export
 ssm_sample_size_elevation <- function(effect, power = 0.80, alpha = 0.05,
                                       k = 0.60, one_sided = FALSE) {
+  .check_probability(alpha, "alpha")
+  .check_probability(power, "power")
+  .check_positive(k, "k")
 
-  if (!is.numeric(effect) || length(effect) != 1 || effect <= 0) {
+  if (!is.numeric(effect) || length(effect) != 1 || !is.finite(effect) || effect <= 0) {
     stop("effect must be a single positive number")
   }
   if (!is.numeric(power) || length(power) != 1 || power <= 0 || power >= 1) {
@@ -92,6 +97,8 @@ ssm_sample_size_amplitude_diff <- function(effect, power = 0.80, alpha = 0.05,
 #'
 #' Calculates sample size per group for comparing elevations between groups
 #'
+#' Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
+#'
 #' @param effect Expected elevation difference
 #' @param power Target power (default: 0.80)
 #' @param alpha Significance level (default: 0.05)
@@ -106,8 +113,12 @@ ssm_sample_size_amplitude_diff <- function(effect, power = 0.80, alpha = 0.05,
 #' @export
 ssm_sample_size_elevation_diff <- function(effect, power = 0.80, alpha = 0.05,
                                            k = 0.60, ratio = 1) {
+  .check_probability(alpha, "alpha")
+  .check_probability(power, "power")
+  .check_positive(k, "k")
+  .check_positive(ratio, "ratio")
 
-  if (!is.numeric(effect) || length(effect) != 1 || effect <= 0) {
+  if (!is.numeric(effect) || length(effect) != 1 || !is.finite(effect) || effect <= 0) {
     stop("effect must be a single positive number")
   }
   if (!is.numeric(power) || length(power) != 1 || power <= 0 || power >= 1) {

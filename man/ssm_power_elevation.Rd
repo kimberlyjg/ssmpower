@@ -21,6 +21,7 @@ ssm_power_elevation(effect, n, alpha = 0.05, k = 0.6, one_sided = FALSE)
 An object of class \code{ssm_power}
 }
 \description{
+Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
 Calculates power for testing H0: elevation = 0 vs H1: elevation != 0
 }
 \examples{

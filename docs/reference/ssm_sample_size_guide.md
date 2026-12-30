@@ -1,5 +1,7 @@
 # Print Sample Size Quick Reference Guide
 
+> Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
 Displays single-sample and equal-group elevation requirements. Amplitude planning is paused.
 
 ## Usage

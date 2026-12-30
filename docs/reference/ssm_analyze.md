@@ -1,7 +1,8 @@
-# Comprehensive SSM Analysis with Bootstrap CIs and Power
+# SSM Estimates and Elevation Bootstrap Interval
 
-Performs full SSM analysis including parameter estimation, bootstrap
-confidence intervals, effect size interpretation, and post-hoc power
+> Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
+Returns descriptive estimates and a bootstrap interval for elevation. Recode documented missing values to NA first. Set a seed before calling for reproducibility.
 
 ## Usage
 
@@ -59,11 +60,11 @@ An object of class `ssm_analysis` containing:
 
 - ci_amplitude:
 
-  Bootstrap CI for amplitude
+  Two NA bounds pending validation
 
 - ci_displacement:
 
-  Bootstrap CI for displacement
+  Two NA bounds pending circular interval validation
 
 - effect_label_amplitude:
 
@@ -100,29 +101,4 @@ octants[, 2] <- octants[, 2] + 0.2 * external
 
 result <- ssm_analyze(external, octants, n_boot = 500)
 print(result)
-#> 
-#> ==============================================================
-#>                     SSM ANALYSIS RESULTS
-#> ==============================================================
-#> Sample size: N = 200 | Bootstrap samples: 500
-#> --------------------------------------------------------------
-#> 
-#> PARAMETER ESTIMATES
-#> -------------------
-#>   Elevation:     0.060  [0.012, 0.111]  (Small)
-#>   Amplitude:     0.073  [0.023, 0.152]  (< Small)
-#>   Displacement:  351.2 deg [  1.5 deg, 358.8 deg]
-#> 
-#> OCTANT CORRELATIONS
-#> -------------------
-#>   PA (  0 deg):  0.223
-#>   BC ( 45 deg):  0.133
-#>   DE ( 90 deg): -0.061
-#>   FG (135 deg):  0.033
-#>   HI (180 deg):  0.020
-#>   JK (225 deg):  0.038
-#>   LM (270 deg):  0.032
-#>   NO (315 deg):  0.060
-#> 
-#> ==============================================================
 ```

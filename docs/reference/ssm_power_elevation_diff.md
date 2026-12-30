@@ -1,5 +1,7 @@
 # Power for Two-Group Elevation Difference
 
+> Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
 Calculates power for comparing elevations between two independent groups
 
 ## Usage

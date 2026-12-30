@@ -13,7 +13,7 @@ displacement tells us *what kind* of differentiation—whether someone is
 primarily dominant, submissive, warm, cold, or some blend.
 
 This vignette covers power analysis for displacement comparisons, based
-on Study 2 of Gilbert (2025).
+on Study 2 of Gilbert (2026).
 
 ## The Key Insight: Precision Depends on Amplitude
 
@@ -383,8 +383,8 @@ ssm_sample_size_displacement_diff(
 
 ## References
 
-Gilbert, K. J. (2025). Powering the circumplex: A practical guide to
-sample size for the structural summary method.
+Gilbert, K. J. (2026). Powering the circumplex: A practical guide to
+sample size for the structural summary method. Assessment. https://doi.org/10.1177/10731911261444969
 
 Zimmermann, J., & Wright, A. G. C. (2017). Beyond description in
 interpersonal construct validation: Methodological advances in the

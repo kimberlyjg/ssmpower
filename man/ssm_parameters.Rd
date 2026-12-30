@@ -16,8 +16,8 @@ An object of class \code{ssm_params} containing:
 \describe{
 \item{elevation}{Mean of the octant scores}
 \item{amplitude}{Distance from origin to profile center}
-\item{displacement_deg}{Angular location in degrees (0-360)}
-\item{displacement_rad}{Angular location in radians}
+\item{displacement_deg}{Angular location in degrees (0-360), NA at zero amplitude}
+\item{displacement_rad}{Angular location in radians, NA at zero amplitude}
 \item{x_val}{X coordinate (Dominance axis)}
 \item{y_val}{Y coordinate (Love/Affiliation axis)}
 \item{scores}{Original input scores}

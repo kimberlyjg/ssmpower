@@ -10,8 +10,8 @@
 #' \describe{
 #'   \item{elevation}{Mean of the octant scores}
 #'   \item{amplitude}{Distance from origin to profile center}
-#'   \item{displacement_deg}{Angular location in degrees (0-360)}
-#'   \item{displacement_rad}{Angular location in radians}
+#'   \item{displacement_deg}{Angular location in degrees (0-360), NA at zero amplitude}
+#'   \item{displacement_rad}{Angular location in radians, NA at zero amplitude}
 #'   \item{x_val}{X coordinate (Dominance axis)}
 #'   \item{y_val}{Y coordinate (Love/Affiliation axis)}
 #'   \item{scores}{Original input scores}
@@ -44,13 +44,15 @@ ssm_parameters <- function(scores, angles = seq(0, 315, by = 45)) {
     stop("scores contains NA values; handle missingness before calling ssm_parameters()")
   }
 
+  if (!is.numeric(angles) || any(!is.finite(c(scores, angles)))) stop("Scores and angles must be finite")
   angles_rad <- angles * pi / 180
   x_val <- (2/8) * sum(scores * cos(angles_rad))
   y_val <- (2/8) * sum(scores * sin(angles_rad))
 
   elevation <- mean(scores)
   amplitude <- sqrt(x_val^2 + y_val^2)
-  displacement_rad <- atan2(y_val, x_val)
+  if (amplitude <= 16 * .Machine$double.eps * max(abs(scores))) amplitude <- 0
+  displacement_rad <- if (amplitude == 0) NA_real_ else atan2(y_val, x_val)
   displacement_deg <- (displacement_rad * 180 / pi) %% 360
 
   result <- list(

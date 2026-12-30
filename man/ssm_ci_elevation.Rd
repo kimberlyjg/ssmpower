@@ -19,6 +19,7 @@ ssm_ci_elevation(elevation, n, conf_level = 0.95, k = 0.6)
 Named numeric vector with lower and upper bounds
 }
 \description{
+Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
 Calculates asymptotic confidence interval for elevation
 }
 \examples{

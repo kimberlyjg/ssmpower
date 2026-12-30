@@ -52,8 +52,8 @@ test_that("ssm_analyze CIs contain point estimate", {
   # Point estimates should be within CIs (usually)
   expect_true(result$elevation >= result$ci_elevation[1] && 
               result$elevation <= result$ci_elevation[2])
-  expect_true(result$amplitude >= result$ci_amplitude[1] && 
-              result$amplitude <= result$ci_amplitude[2])
+  expect_true(all(is.na(result$ci_amplitude)))
+  expect_true(all(is.na(result$ci_displacement)))
 })
 
 

@@ -1,8 +1,8 @@
 # Launch the SSM Power Analysis Shiny App
 
-Opens an interactive Shiny web application for SSM power analysis and
-sample size planning. The app provides a graphical interface for all
-power analysis functions in this package.
+> Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
+Launches the local elevation calculator only. The hosted app may differ.
 
 ## Usage
 

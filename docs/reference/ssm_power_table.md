@@ -1,5 +1,7 @@
 # Generate Power Table
 
+> Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
 Creates an elevation power table. The former amplitude default stops with an error.
 
 ## Usage

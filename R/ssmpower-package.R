@@ -25,17 +25,17 @@
 #'
 #' **Analysis:**
 #' - [ssm_parameters()]: Calculate SSM parameters from octant scores
-#' - [ssm_analyze()]: Full analysis with bootstrap CIs and power
+#' - [ssm_analyze()]: Descriptive estimates and elevation interval
 #'
 #' **Utilities:**
-#' - [ssm_ci_amplitude()], [ssm_ci_elevation()]: Confidence intervals
+#' - [ssm_ci_amplitude()], [ssm_ci_elevation()]: Elevation intervals only. Amplitude intervals paused
 #' - [ssm_effect_label()]: Interpret effect sizes
 #' - [ssm_power_table()]: Generate elevation power tables
 #'
 #' @section Scaling Constants:
 #' The package uses empirically-derived scaling constants for standard errors:
-#' - Amplitude: k = 0.41
-#' - Elevation: k = 0.60
+#' - Amplitude: legacy k = 0.41 (paused)
+#' - Elevation: assumed k = 0.60 (check octant correlations)
 #' - Displacement: k_delta = 31 degrees
 #'
 #' These were derived from bootstrap simulations with N = 1,099 participants
@@ -63,8 +63,8 @@
 #' for details and worked examples.
 #'
 #' @references
-#' Gilbert, K. J. (2025). Powering the circumplex: A practical guide to
-#' sample size for the structural summary method. \emph{Assessment}.
+#' Gilbert, K. J. (2026). Powering the circumplex: A practical guide to
+#' sample size for the structural summary method. \emph{Assessment}. \doi{10.1177/10731911261444969}
 #'
 #' Zimmermann, J., & Wright, A. G. C. (2017). Beyond description in
 #' interpersonal construct validation: Methodological advances in the

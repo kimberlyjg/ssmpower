@@ -16,7 +16,7 @@ This function does not return a value; it launches a Shiny app.
 \description{
 Opens an interactive Shiny web application for SSM power analysis
 and sample size planning. The app provides a graphical interface
-for all power analysis functions in this package.
+for elevation only. Projections assume k = 0.60, which depends on octant correlations.
 }
 \details{
 The Shiny app includes:

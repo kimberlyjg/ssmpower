@@ -4,38 +4,25 @@
        "specify type = 'elevation'.", call. = FALSE)
 }
 
-#' Confidence Interval for Amplitude
+#' Amplitude Confidence Interval (paused)
 #'
-#' Calculates asymptotic confidence interval for amplitude (truncated at 0)
-#'
-#' @param amplitude Point estimate of amplitude
-#' @param n Sample size
-#' @param conf_level Confidence level (default: 0.95)
-#' @param k Scaling constant (default: 0.41)
-#'
-#' @return Named numeric vector with lower and upper bounds
-#'
-#' @examples
-#' ssm_ci_amplitude(amplitude = 0.25, n = 200)
-#'
+#' Normal approximation intervals are under review, especially near zero.
+#' @param amplitude Amplitude estimate (unused).
+#' @param n Sample size (unused).
+#' @param conf_level Confidence level (unused).
+#' @param k Scaling constant (unused).
+#' @return Stops with an error.
 #' @export
 ssm_ci_amplitude <- function(amplitude, n, conf_level = 0.95, k = 0.41) {
-
-  se <- k / sqrt(n)
-  z <- stats::qnorm(1 - (1 - conf_level)/2)
-
-  lower <- max(0, amplitude - z * se)
-  upper <- amplitude + z * se
-
-  ci <- c(lower = lower, upper = upper)
-  attr(ci, "conf_level") <- conf_level
-  return(ci)
+  stop("Amplitude confidence intervals are temporarily paused pending validation.",
+       call. = FALSE)
 }
-
 
 #' Confidence Interval for Elevation
 #'
 #' Calculates asymptotic confidence interval for elevation
+#'
+#' Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
 #'
 #' @param elevation Point estimate of elevation
 #' @param n Sample size
@@ -49,6 +36,9 @@ ssm_ci_amplitude <- function(amplitude, n, conf_level = 0.95, k = 0.41) {
 #'
 #' @export
 ssm_ci_elevation <- function(elevation, n, conf_level = 0.95, k = 0.60) {
+  .check_positive(k, "k")
+  .check_positive(n, "n", count = TRUE)
+  .check_probability(conf_level, "conf_level")
 
   se <- k / sqrt(n)
   z <- stats::qnorm(1 - (1 - conf_level)/2)
@@ -110,6 +100,8 @@ ssm_effect_label <- function(effect, type = c("amplitude", "elevation")) {
 #'
 #' Displays single-sample and equal-group elevation requirements. Amplitude planning is paused.
 #'
+#' Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
+#'
 #' @param power Target power level (default: 0.80)
 #'
 #' @return Invisibly returns the single-sample elevation values.
@@ -137,6 +129,8 @@ ssm_sample_size_guide <- function(power = 0.80) {
 #' Generate Power Table
 #'
 #' Creates an elevation power table. The former amplitude default stops with an error.
+#'
+#' Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
 #'
 #' @param effects Vector of effect sizes
 #' @param ns Vector of sample sizes

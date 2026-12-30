@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ssmpower</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0.9002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,14 @@
 </nav><div class="container template-news">
 <div class="row">
   <main id="main" class="col-md-9"><h1 id="changelog">Changelog</h1>
+<h2 id="ssmpower-1209002-2026-12-30">ssmpower 1.2.0.9002 (2026-12-30)</h2>
+<ul>
+<li>Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.</li>
+<li>In <code>ssm_analyze()</code>, the two paused interval fields return NA bounds. Set a seed before calling the function if reproducibility is needed. A perfectly flat profile now has an undefined angle.</li>
+<li>Angular differences must be at most 180 degrees. Allocation ratios and sample sizes are checked.</li>
+<li>Updated the local Shiny source only. The new default is two-sided elevation with effect 0.11. Figures reflect the chosen effect and allocation. Table and heatmap use the same inputs.</li>
+<li>Marked historical scripts and updated documentation and citations. No replacement scaling constants or power formulas were introduced.</li>
+</ul>
 <h2 id="ssmpower-1209001-2026-12-30">ssmpower 1.2.0.9001 (2026-12-30)</h2>
 <ul>
 <li>Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.</li>

@@ -1,6 +1,8 @@
 # ssmpower: Power Analysis for the Structural Summary Method
 
-> **December 30, 2026.** Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
+> Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
+
 
 
 The ssmpower package provides tools for power analysis and sample size
@@ -46,7 +48,7 @@ data.
   Calculate SSM parameters from octant scores
 
 - [`ssm_analyze()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_analyze.md):
-  Full analysis with bootstrap CIs and power
+  Descriptive estimates and elevation interval
 
 **Utilities:**
 
@@ -65,7 +67,7 @@ data.
 The package uses empirically-derived scaling constants for standard
 errors:
 
-- Amplitude: k = 0.41
+- Amplitude: legacy k = 0.41 (paused)
 
 - Elevation: k = 0.60
 
@@ -119,3 +121,5 @@ Useful links:
 
 **Maintainer**: Kimberly J. Gilbert <kjg6@fordham.edu>
 ([ORCID](https://orcid.org/0009-0004-0373-6192))
+
+[Published article](https://doi.org/10.1177/10731911261444969)

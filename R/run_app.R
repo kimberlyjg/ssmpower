@@ -2,7 +2,7 @@
 #'
 #' Opens an interactive Shiny web application for SSM power analysis
 #' and sample size planning. The app provides a graphical interface
-#' for all power analysis functions in this package.
+#' for elevation only. Projections assume k = 0.60, which depends on octant correlations.
 #'
 #' @param launch.browser Logical; should the app open in a browser?
 #'   Default is TRUE.

@@ -32,12 +32,12 @@ planning for Structural Summary Method (SSM) analyses of circumplex data.
 \strong{Analysis:}
 \itemize{
 \item \code{\link[=ssm_parameters]{ssm_parameters()}}: Calculate SSM parameters from octant scores
-\item \code{\link[=ssm_analyze]{ssm_analyze()}}: Full analysis with bootstrap CIs and power
+\item \code{\link[=ssm_analyze]{ssm_analyze()}}: Descriptive estimates and elevation interval
 }
 
 \strong{Utilities:}
 \itemize{
-\item \code{\link[=ssm_ci_amplitude]{ssm_ci_amplitude()}}, \code{\link[=ssm_ci_elevation]{ssm_ci_elevation()}}: Confidence intervals
+\item \code{\link[=ssm_ci_amplitude]{ssm_ci_amplitude()}}, \code{\link[=ssm_ci_elevation]{ssm_ci_elevation()}}: Elevation intervals only. Amplitude intervals paused
 \item \code{\link[=ssm_effect_label]{ssm_effect_label()}}: Interpret effect sizes
 \item \code{\link[=ssm_power_table]{ssm_power_table()}}: Generate elevation power tables
 }
@@ -47,8 +47,8 @@ planning for Structural Summary Method (SSM) analyses of circumplex data.
 
 The package uses empirically-derived scaling constants for standard errors:
 \itemize{
-\item Amplitude: k = 0.41
-\item Elevation: k = 0.60
+\item Amplitude: legacy k = 0.41 (paused)
+\item Elevation: assumed k = 0.60 (check octant correlations)
 }
 
 These were derived from bootstrap simulations with N = 1,099 participants.

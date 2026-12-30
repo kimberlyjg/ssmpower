@@ -1,13 +1,13 @@
 Package: ssmpower
 Title: Power Analysis for the Structural Summary Method
-Version: 1.2.0.9001
+Version: 1.2.0.9002
 Authors@R: 
     person("Kimberly J.", "Gilbert", , "kjg6@fordham.edu", role = c("aut", "cre"),
            comment = c(ORCID = "0009-0004-0373-6192"))
 Description: Provides functions for power analysis and sample size planning 
     for Structural Summary Method (SSM) analyses of circumplex data. Includes 
     power functions for elevation and angular displacement. Amplitude power
-    and sample size calculations are temporarily paused. Methods
+    and sample size calculations and amplitude intervals are paused. Methods
     are based on Zimmermann & Wright (2017) <doi:10.1177/1073191116656441> and 
     Gurtman (1992) <doi:10.1037/0022-3514.63.1.105>. Includes functions for 
     calculating power, determining required sample sizes, computing confidence 

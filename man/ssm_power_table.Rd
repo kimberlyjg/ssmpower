@@ -24,6 +24,7 @@ ssm_power_table(
 A data frame of class \code{ssm_power_table} with power values
 }
 \description{
+Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
 Creates an elevation power table. The former amplitude default stops with an error.
 }
 \examples{

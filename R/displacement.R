@@ -13,8 +13,8 @@
 #' Low amplitude reduces precision. At zero amplitude the angle is undefined.
 #'
 #' @references
-#' Gilbert, K. J. (2025). Powering the circumplex: A practical guide to
-#'   sample size for the structural summary method.
+#' Gilbert, K. J. (2026). Powering the circumplex: A practical guide to
+#'   sample size for the structural summary method. Assessment. https://doi.org/10.1177/10731911261444969
 #'
 #' Zimmermann, J., & Wright, A. G. C. (2017). Beyond description in
 #'   interpersonal construct validation. Assessment, 24(1), 3-23.
@@ -70,6 +70,8 @@ K_DISPLACEMENT <- 31
 #' @export
 ssm_power_displacement <- function(delta_diff, amplitude, n, alpha = 0.05,
                                     k_delta = K_DISPLACEMENT, two_group = TRUE) {
+  .check_angle(delta_diff, amplitude, alpha, k_delta)
+  .check_positive(n, "n", count = TRUE)
 
   # Input validation
   if (amplitude < 0.05) {
@@ -145,6 +147,9 @@ ssm_power_displacement <- function(delta_diff, amplitude, n, alpha = 0.05,
 #' @export
 ssm_power_displacement_diff <- function(delta_diff, amplitude, n1, n2 = n1,
                                          alpha = 0.05, k_delta = K_DISPLACEMENT) {
+  .check_angle(delta_diff, amplitude, alpha, k_delta)
+  .check_positive(n1, "n1", count = TRUE)
+  .check_positive(n2, "n2", count = TRUE)
 
   if (amplitude < 0.05) {
     warning("Amplitude < 0.05: displacement is essentially undefined")
@@ -214,6 +219,8 @@ ssm_power_displacement_diff <- function(delta_diff, amplitude, n1, n2 = n1,
 ssm_sample_size_displacement <- function(delta_diff, amplitude, power = 0.80,
                                           alpha = 0.05, k_delta = K_DISPLACEMENT,
                                           two_group = TRUE) {
+  .check_angle(delta_diff, amplitude, alpha, k_delta)
+  .check_probability(power, "power")
 
   if (amplitude < 0.10) {
     warning("Amplitude < 0.10: displacement may be imprecise. ",
@@ -289,6 +296,9 @@ ssm_sample_size_displacement <- function(delta_diff, amplitude, power = 0.80,
 ssm_sample_size_displacement_diff <- function(delta_diff, amplitude, power = 0.80,
                                                alpha = 0.05, k_delta = K_DISPLACEMENT,
                                                ratio = 1) {
+  .check_angle(delta_diff, amplitude, alpha, k_delta)
+  .check_probability(power, "power")
+  .check_positive(ratio, "ratio")
 
   if (amplitude < 0.10) {
     warning("Amplitude < 0.10: displacement may be imprecise")

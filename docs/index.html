@@ -11,8 +11,8 @@
 <script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="ssmpower: Power Analysis for the Structural Summary Method">
-<meta name="description" content="Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.">
-<meta property="og:description" content="Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.">
+<meta name="description" content="Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.">
+<meta property="og:description" content="Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ssmpower</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0.9002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,14 +58,13 @@
 <div class="row">
   <main id="main" class="col-md-9"><h1 id="ssmpower-power-analysis-for-the-structural-summary-method">ssmpower: Power Analysis for the Structural Summary Method</h1>
 <blockquote>
-<p><strong>Amplitude planning notice · December 29, 2026</strong></p>
-<p>Please pause use of the amplitude power and sample size estimates in ssmpower and the Shiny calculator. For a single-sample test of zero amplitude, the current method can overestimate power and underestimate the required sample size. I am also checking the two-group amplitude calculations and recommend setting those estimates aside as a precaution. If you used either calculation to plan a study, please revisit your target sample size and expected power before relying on that plan.</p>
+<p><strong>Review notice, December 30, 2026.</strong> Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.</p>
+<p>The original single-sample amplitude method can overestimate power and underestimate sample size. Two-group estimates are under review. Revisit any study plans that used either method. Older installations can still return these estimates. Elevation describes a different feature of the profile.</p>
 </blockquote>
-<p>As of December 30, the GitHub version blocks both amplitude calculations. Earlier installations can still return estimates. Elevation and displacement calculations remain available.</p>
 <h2 id="overview">Overview</h2>
 <p><strong>ssmpower</strong> provides power analysis and sample size planning for Structural Summary Method (SSM) analyses of circumplex data. It implements the methods described in:</p>
 <blockquote>
-<p>Gilbert, K. J. (2026). Powering the circumplex: A practical guide to sample size for the structural summary method. <em>Assessment</em>.</p>
+<p>Gilbert, K. J. (2026). Powering the circumplex: A practical guide to sample size for the structural summary method. <em>Assessment</em>. <a href="https://doi.org/10.1177/10731911261444969">https://doi.org/10.1177/10731911261444969</a></p>
 </blockquote>
 <h2 id="installation">Installation</h2>
 <pre class="r"><code># Install from GitHub (current version)
@@ -87,9 +86,10 @@ ssm_sample_size_guide()
 # Launch the interactive web app
 run_app()</code></pre>
 <h2 id="interactive-web-app">Interactive Web App</h2>
-<p>Don't want to install R? Use the <strong>free online calculator</strong>:</p>
+<p>The hosted calculator may differ from this GitHub version. Check the test direction and assumptions before use.</p>
 <p>🌐 <strong><a href="https://kjgilbert01.shinyapps.io/shiny/">https://kjgilbert01.shinyapps.io/shiny/</a></strong></p>
 <h2 id="effect-size-benchmarks">Effect Size Benchmarks</h2>
+<p>Amplitude benchmarks are descriptive only. Two-group effects refer to differences between groups.</p>
 <p>Based on Zimmermann &amp; Wright (2017):</p>
 <table class="table table-sm">
 <thead>
@@ -116,7 +116,7 @@ run_app()</code></pre>
 </tbody>
 </table>
 <h2 id="displacement-power-analysis">Displacement Power Analysis</h2>
-<p>Displacement precision depends critically on amplitude:</p>
+<p>Use the shortest angular difference (up to 180 degrees). Displacement precision depends critically on amplitude:</p>
 <p><span class="math display">\[SE(\delta) = \frac{31°}{a \times \sqrt{n}}\]</span></p>
 <p>Low amplitude increases uncertainty in the angle. At zero amplitude the angle is undefined.</p>
 <pre class="r"><code># Sample size for 30° displacement difference
@@ -270,7 +270,7 @@ ssm_displacement_precision_table()</code></pre>
 <tbody>
 <tr>
 <td><code>ssm_analyze()</code></td>
-<td>Full SSM analysis with bootstrap CIs</td>
+<td>Descriptive estimates and elevation interval</td>
 </tr>
 <tr>
 <td><code>ssm_parameters()</code></td>
@@ -290,17 +290,19 @@ ssm_displacement_precision_table()</code></pre>
 </tr>
 <tr>
 <td><code>run_app()</code></td>
-<td>Launch interactive Shiny calculator</td>
+<td>Launch local elevation calculator</td>
 </tr>
 </tbody>
 </table>
+<h2 id="historical-analyses">Historical analyses</h2>
+<p>The five scripts in <code>inst/</code> preserve the original work. Some call paused functions and will stop. The scaling-constant demonstration uses simulated data. See <a href="https://github.com/kimberlyjg/ssmpower/blob/main/NEWS.html">NEWS</a> for changes and limitations.</p>
 <h2 id="citation">Citation</h2>
 <p>If you use this package, please cite:</p>
 <pre><code>Gilbert, K. J. (2026). Powering the circumplex: A practical guide to sample
-size for the structural summary method. Assessment.
+size for the structural summary method. Assessment. https://doi.org/10.1177/10731911261444969
 
 Gilbert, K. J. (2026). ssmpower: Power Analysis for the Structural Summary
-Method. R package version 1.2.0. https://github.com/kimberlyjg/ssmpower</code></pre>
+Method. R package version 1.2.0.9002. https://github.com/kimberlyjg/ssmpower</code></pre>
 <h2 id="references">References</h2>
 <ul>
 <li>Zimmermann, J., &amp; Wright, A. G. C. (2017). Beyond description in interpersonal construct validation. <em>Assessment, 24</em>, 3-23.</li>
@@ -340,12 +342,7 @@ Method. R package version 1.2.0. https://github.com/kimberlyjg/ssmpower</code></
 </ul>
 </div>
 
-<div class="dev-status">
-<h2 data-toc-skip>Dev status</h2>
-<ul class="list-unstyled">
-<li><a href="https://github.com/kimberlyjg/ssmpower/actions" class="external-link"><img src="https://github.com/kimberlyjg/ssmpower/workflows/R-CMD-check/badge.svg" alt="R-CMD-check"></a></li>
-</ul>
-</div>
+
 
   </aside>
 </div>

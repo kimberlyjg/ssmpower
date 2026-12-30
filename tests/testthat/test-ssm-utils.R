@@ -1,34 +1,6 @@
-# Tests for utility functions
-
-# CI functions
-
-test_that("ssm_ci_amplitude returns correct structure", {
-  ci <- ssm_ci_amplitude(0.25, n = 200)
-  
-  expect_named(ci, c("lower", "upper"))
-  expect_true(ci["lower"] < ci["upper"])
-  expect_equal(attr(ci, "conf_level"), 0.95)
+test_that("asymptotic amplitude intervals stay paused", {
+  expect_error(ssm_ci_amplitude(.25, 200), "temporarily paused")
 })
-
-
-test_that("ssm_ci_amplitude truncates at 0", {
-  # With small amplitude and small n, lower bound should be 0
-  ci <- ssm_ci_amplitude(0.05, n = 20)
-  
-  expect_equal(unname(ci["lower"]), 0)
-})
-
-
-test_that("ssm_ci_amplitude narrows with larger n", {
-  ci_small <- ssm_ci_amplitude(0.25, n = 50)
-  ci_large <- ssm_ci_amplitude(0.25, n = 500)
-  
-  width_small <- ci_small["upper"] - ci_small["lower"]
-  width_large <- ci_large["upper"] - ci_large["lower"]
-  
-  expect_true(width_large < width_small)
-})
-
 
 test_that("ssm_ci_elevation allows negative bounds", {
   ci <- ssm_ci_elevation(0.05, n = 20)

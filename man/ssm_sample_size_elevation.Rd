@@ -27,6 +27,7 @@ ssm_sample_size_elevation(
 An object of class \code{ssm_sample_size}
 }
 \description{
+Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
 Calculates sample size needed to achieve target power for elevation test
 }
 \examples{

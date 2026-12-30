@@ -1,5 +1,7 @@
 # Confidence Interval for Elevation
 
+> Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
 Calculates asymptotic confidence interval for elevation
 
 ## Usage

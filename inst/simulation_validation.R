@@ -1,3 +1,11 @@
+# HISTORICAL MATERIAL | December 30, 2026
+# Retained for reproducibility. Do not use these scripts for study planning
+# or as evidence of calibration. Amplitude inference is under review.
+# Calls to paused functions will stop in the current package. For the prior
+# source see commit 6067b717a94071a097735e85af6e424e4e87d7ba (already paused)
+# or 41fd3a530a0e45ac70f2c2786bb48614629c6016 (pre-pause functions).
+# Verify population correlations, missing-value codes and null error rates.
+
 # =============================================================================
 # SIMULATION VALIDATION OF SSM POWER FUNCTIONS
 # =============================================================================

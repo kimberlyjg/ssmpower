@@ -13,6 +13,7 @@ ssm_sample_size_guide(power = 0.8)
 Invisibly returns the single-sample elevation values.
 }
 \description{
+Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
 Displays single-sample and equal-group elevation requirements. Amplitude planning is paused.
 }
 \examples{

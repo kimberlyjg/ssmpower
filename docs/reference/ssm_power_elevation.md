@@ -1,5 +1,7 @@
 # Power for Single-Sample Elevation Test
 
+> Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
 Calculates power for testing H0: elevation = 0 vs H1: elevation != 0
 
 ## Usage

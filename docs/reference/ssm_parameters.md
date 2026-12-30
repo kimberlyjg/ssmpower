@@ -1,7 +1,9 @@
 # Calculate SSM Parameters from Octant Scores
 
+> Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
 Computes elevation, amplitude, and displacement from a vector of 8
-octant scores (typically correlations with an external variable).
+octant scores. Angles are undefined (NA) for zero amplitude.
 
 ## Usage
 

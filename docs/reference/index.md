@@ -1,6 +1,8 @@
 # Package index
 
-> **December 30, 2026.** Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
+> Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+
+
 
 
 ## Package
@@ -63,7 +65,7 @@ Power and sample size for angular displacement
 Compute SSM parameters from data
 
 - [`ssm_analyze()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_analyze.md)
-  : Comprehensive SSM Analysis with Bootstrap CIs and Power
+  : SSM Estimates and Elevation Bootstrap Interval
 - [`ssm_parameters()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_parameters.md)
   : Calculate SSM Parameters from Octant Scores
 
@@ -72,7 +74,7 @@ Compute SSM parameters from data
 Helper functions
 
 - [`ssm_ci_amplitude()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_ci_amplitude.md)
-  : Confidence Interval for Amplitude
+  : Amplitude Confidence Interval (paused)
 - [`ssm_ci_elevation()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_ci_elevation.md)
   : Confidence Interval for Elevation
 - [`ssm_effect_label()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_effect_label.md)

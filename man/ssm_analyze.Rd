@@ -2,7 +2,7 @@
 % Please edit documentation in R/ssm_analyze.R
 \name{ssm_analyze}
 \alias{ssm_analyze}
-\title{Comprehensive SSM Analysis with Bootstrap CIs and Power}
+\title{SSM Estimates and Elevation Bootstrap Interval}
 \usage{
 ssm_analyze(
   external_var,
@@ -30,8 +30,8 @@ An object of class \code{ssm_analysis} containing:
 \item{amplitude}{Amplitude point estimate}
 \item{displacement}{Displacement in degrees}
 \item{ci_elevation}{Bootstrap CI for elevation}
-\item{ci_amplitude}{Bootstrap CI for amplitude}
-\item{ci_displacement}{Bootstrap CI for displacement}
+\item{ci_amplitude}{Two NA bounds while amplitude inference is under review}
+\item{ci_displacement}{Two NA bounds pending circular interval validation}
 \item{effect_label_amplitude}{Effect size category for amplitude}
 \item{effect_label_elevation}{Effect size category for elevation}
 \item{n}{Sample size (complete cases)}
@@ -39,8 +39,8 @@ An object of class \code{ssm_analysis} containing:
 }
 }
 \description{
-Performs full SSM analysis including parameter estimation, bootstrap
-confidence intervals, effect size interpretation, and post-hoc power
+Returns descriptive estimates and an elevation interval. Amplitude and displacement
+intervals are temporarily paused. Recode documented missing values to NA first.
 }
 \details{
 Missing data are handled by complete-case analysis. A message is printed

@@ -1,41 +1,5 @@
-# Confidence Interval for Amplitude
+# Amplitude Confidence Interval (paused)
 
-Calculates asymptotic confidence interval for amplitude (truncated at 0)
+> Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
 
-## Usage
-
-``` r
-ssm_ci_amplitude(amplitude, n, conf_level = 0.95, k = 0.41)
-```
-
-## Arguments
-
-- amplitude:
-
-  Point estimate of amplitude
-
-- n:
-
-  Sample size
-
-- conf_level:
-
-  Confidence level (default: 0.95)
-
-- k:
-
-  Scaling constant (default: 0.41)
-
-## Value
-
-Named numeric vector with lower and upper bounds
-
-## Examples
-
-``` r
-ssm_ci_amplitude(amplitude = 0.25, n = 200)
-#>     lower     upper 
-#> 0.1931779 0.3068221 
-#> attr(,"conf_level")
-#> [1] 0.95
-```
+This function stops with an error pending validation. Its arguments are retained for compatibility.

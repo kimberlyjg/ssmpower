@@ -15,8 +15,8 @@ Low amplitude reduces precision. At zero amplitude the angle is undefined.
 
 ## References
 
-Gilbert, K. J. (2025). Powering the circumplex: A practical guide to
-sample size for the structural summary method.
+Gilbert, K. J. (2026). Powering the circumplex: A practical guide to
+sample size for the structural summary method. Assessment. https://doi.org/10.1177/10731911261444969
 
 Zimmermann, J., & Wright, A. G. C. (2017). Beyond description in
 interpersonal construct validation. Assessment, 24(1), 3-23.

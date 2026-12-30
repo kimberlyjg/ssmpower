@@ -1,3 +1,11 @@
+# ssmpower 1.2.0.9002 (2026-12-30)
+
+* Amplitude power, sample size and confidence intervals are paused. The package also withholds displacement intervals while circular coverage is reviewed. Descriptive estimates remain available. Elevation projections assume k = 0.60 by default. Precision depends on correlations among octants. Check this assumption for your measure and population before using these estimates.
+* In `ssm_analyze()`, the two paused interval fields return NA bounds. Set a seed before calling the function if reproducibility is needed. A perfectly flat profile now has an undefined angle.
+* Angular differences must be at most 180 degrees. Allocation ratios and sample sizes are checked.
+* Updated the local Shiny source only. The new default is two-sided elevation with effect 0.11. Figures reflect the chosen effect and allocation. Table and heatmap use the same inputs.
+* Marked historical scripts and updated documentation and citations. No replacement scaling constants or power formulas were introduced.
+
 # ssmpower 1.2.0.9001 (2026-12-30)
 
 * Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.

@@ -33,6 +33,8 @@ ssm_power_amplitude_diff <- function(effect, n1, n2 = n1, alpha = 0.05, k = 0.41
 #'
 #' Calculates power for testing H0: elevation = 0 vs H1: elevation != 0
 #'
+#' Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
+#'
 #' @param effect Expected absolute elevation
 #' @param n Sample size
 #' @param alpha Significance level (default: 0.05)
@@ -46,8 +48,11 @@ ssm_power_amplitude_diff <- function(effect, n1, n2 = n1, alpha = 0.05, k = 0.41
 #'
 #' @export
 ssm_power_elevation <- function(effect, n, alpha = 0.05, k = 0.60, one_sided = FALSE) {
+  .check_probability(alpha, "alpha")
+  .check_positive(k, "k")
+  .check_positive(n, "n", count = TRUE)
 
-  if (!is.numeric(effect) || length(effect) != 1 || effect <= 0) {
+  if (!is.numeric(effect) || length(effect) != 1 || !is.finite(effect) || effect <= 0) {
     stop("effect must be a single positive number")
   }
   if (!is.numeric(n) || length(n) != 1 || n <= 0) {
@@ -88,6 +93,8 @@ ssm_power_elevation <- function(effect, n, alpha = 0.05, k = 0.60, one_sided = F
 #'
 #' Calculates power for comparing elevations between two independent groups
 #'
+#' Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
+#'
 #' @param effect Expected elevation difference
 #' @param n1 Sample size for group 1
 #' @param n2 Sample size for group 2 (default: same as n1)
@@ -101,8 +108,12 @@ ssm_power_elevation <- function(effect, n, alpha = 0.05, k = 0.60, one_sided = F
 #'
 #' @export
 ssm_power_elevation_diff <- function(effect, n1, n2 = n1, alpha = 0.05, k = 0.60) {
+  .check_probability(alpha, "alpha")
+  .check_positive(k, "k")
+  .check_positive(n1, "n1", count = TRUE)
+  .check_positive(n2, "n2", count = TRUE)
 
-  if (!is.numeric(effect) || length(effect) != 1 || effect <= 0) {
+  if (!is.numeric(effect) || length(effect) != 1 || !is.finite(effect) || effect <= 0) {
     stop("effect must be a single positive number")
   }
   if (!is.numeric(n1) || length(n1) != 1 || n1 <= 0) {

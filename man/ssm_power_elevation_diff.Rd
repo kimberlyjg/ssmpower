@@ -21,6 +21,7 @@ ssm_power_elevation_diff(effect, n1, n2 = n1, alpha = 0.05, k = 0.6)
 An object of class \code{ssm_power}
 }
 \description{
+Elevation planning assumes k = 0.60 by default. Precision depends on correlations among octants. Verify the assumption for your measure and population before relying on these estimates.
 Calculates power for comparing elevations between two independent groups
 }
 \examples{
