@@ -1,68 +1,17 @@
-#' Required Sample Size for Amplitude Test
+#' Required Sample Size for Amplitude Test (paused)
 #'
-#' Calculates sample size needed to achieve target power for amplitude test
+#' Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
 #'
-#' @param effect Expected amplitude
-#' @param power Target power (default: 0.80)
-#' @param alpha Significance level (default: 0.05)
-#' @param k Scaling constant (default: 0.41)
-#' @param one_sided Use one-sided test? (default: TRUE)
-#'
-#' @return An object of class \code{ssm_sample_size} containing:
-#' \describe{
-#'   \item{n}{Required sample size (ceiling)}
-#'   \item{n_exact}{Exact calculated sample size}
-#'   \item{achieved_power}{Actual power with ceiling n}
-#'   \item{target_power}{Requested power level}
-#' }
-#'
-#' @examples
-#' # Sample size for medium effect with 80% power
-#' ssm_sample_size_amplitude(effect = 0.16, power = 0.80)
-#'
-#' # Sample size for small effect with 90% power
-#' ssm_sample_size_amplitude(effect = 0.10, power = 0.90)
-#'
+#' @param effect Retained for compatibility. Unused while paused.
+#' @param power Retained for compatibility. Unused while paused.
+#' @param alpha Retained for compatibility. Unused while paused.
+#' @param k Retained for compatibility. Unused while paused.
+#' @param one_sided Retained for compatibility. Unused while paused.
+#' @return Stops with an error.
 #' @export
 ssm_sample_size_amplitude <- function(effect, power = 0.80, alpha = 0.05,
                                       k = 0.41, one_sided = TRUE) {
-
-  if (!is.numeric(effect) || length(effect) != 1 || effect <= 0) {
-    stop("effect must be a single positive number")
-  }
-  if (!is.numeric(power) || length(power) != 1 || power <= 0 || power >= 1) {
-    stop("power must be a single number between 0 and 1")
-  }
-  if (!is.numeric(alpha) || length(alpha) != 1 || alpha <= 0 || alpha >= 1) {
-    stop("alpha must be a single number between 0 and 1")
-  }
-
-  z_beta <- stats::qnorm(power)
-  if (one_sided) {
-    z_alpha <- stats::qnorm(1 - alpha)
-  } else {
-    z_alpha <- stats::qnorm(1 - alpha/2)
-  }
-
-  n_exact <- (k * (z_alpha + z_beta) / effect)^2
-  n_ceiling <- ceiling(n_exact)
-
-  achieved_power <- ssm_power_amplitude(effect, n_ceiling, alpha, k, one_sided)$power
-
-  result <- list(
-    n = n_ceiling,
-    n_exact = n_exact,
-    achieved_power = achieved_power,
-    target_power = power,
-    effect = effect,
-    alpha = alpha,
-    k = k,
-    one_sided = one_sided,
-    type = "amplitude",
-    design = "single_sample"
-  )
-  class(result) <- "ssm_sample_size"
-  return(result)
+  .pause_amplitude_planning()
 }
 
 
@@ -122,71 +71,20 @@ ssm_sample_size_elevation <- function(effect, power = 0.80, alpha = 0.05,
   return(result)
 }
 
-
-#' Required Sample Size for Two-Group Amplitude Comparison
+#' Required Sample Size for Two-Group Amplitude Comparison (paused)
 #'
-#' Calculates sample size per group for comparing amplitudes between groups
+#' Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
 #'
-#' @param effect Expected amplitude difference
-#' @param power Target power (default: 0.80)
-#' @param alpha Significance level (default: 0.05)
-#' @param k Scaling constant (default: 0.41)
-#' @param ratio Allocation ratio n2/n1 (default: 1 for balanced)
-#'
-#' @return An object of class \code{ssm_sample_size}
-#'
-#' @examples
-#' # Balanced design
-#' ssm_sample_size_amplitude_diff(effect = 0.16, power = 0.80)
-#'
-#' # Unbalanced (2:1 ratio)
-#' ssm_sample_size_amplitude_diff(effect = 0.16, power = 0.80, ratio = 2)
-#'
+#' @param effect Retained for compatibility. Unused while paused.
+#' @param power Retained for compatibility. Unused while paused.
+#' @param alpha Retained for compatibility. Unused while paused.
+#' @param k Retained for compatibility. Unused while paused.
+#' @param ratio Retained for compatibility. Unused while paused.
+#' @return Stops with an error.
 #' @export
 ssm_sample_size_amplitude_diff <- function(effect, power = 0.80, alpha = 0.05,
                                            k = 0.41, ratio = 1) {
-
-  if (!is.numeric(effect) || length(effect) != 1 || effect <= 0) {
-    stop("effect must be a single positive number")
-  }
-  if (!is.numeric(power) || length(power) != 1 || power <= 0 || power >= 1) {
-    stop("power must be a single number between 0 and 1")
-  }
-  if (!is.numeric(alpha) || length(alpha) != 1 || alpha <= 0 || alpha >= 1) {
-    stop("alpha must be a single number between 0 and 1")
-  }
-  if (!is.numeric(ratio) || length(ratio) != 1 || ratio <= 0) {
-    stop("ratio must be a single positive number")
-  }
-
-  z_beta <- stats::qnorm(power)
-  z_alpha <- stats::qnorm(1 - alpha/2)
-
-  n1 <- (k * (z_alpha + z_beta) / effect)^2 * (1 + 1/ratio)
-  n2 <- n1 * ratio
-
-  n1_ceiling <- ceiling(n1)
-  n2_ceiling <- ceiling(n2)
-
-  achieved_power <- ssm_power_amplitude_diff(effect, n1_ceiling, n2_ceiling, alpha, k)$power
-
-  result <- list(
-    n1 = n1_ceiling,
-    n2 = n2_ceiling,
-    n_total = n1_ceiling + n2_ceiling,
-    n1_exact = n1,
-    achieved_power = achieved_power,
-    target_power = power,
-    effect = effect,
-    alpha = alpha,
-    k = k,
-    ratio = ratio,
-    one_sided = FALSE,
-    type = "amplitude_difference",
-    design = "two_sample"
-  )
-  class(result) <- "ssm_sample_size"
-  return(result)
+  .pause_amplitude_planning()
 }
 
 

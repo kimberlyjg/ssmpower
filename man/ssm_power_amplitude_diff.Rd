@@ -2,29 +2,16 @@
 % Please edit documentation in R/ssm_power.R
 \name{ssm_power_amplitude_diff}
 \alias{ssm_power_amplitude_diff}
-\title{Power for Two-Group Amplitude Difference}
+\title{Power for Two-Group Amplitude Difference (paused)}
 \usage{
 ssm_power_amplitude_diff(effect, n1, n2 = n1, alpha = 0.05, k = 0.41)
 }
 \arguments{
-\item{effect}{Expected amplitude difference}
-
-\item{n1}{Sample size for group 1}
-
-\item{n2}{Sample size for group 2 (default: same as n1)}
-
-\item{alpha}{Significance level (default: 0.05)}
-
-\item{k}{Scaling constant (default: 0.41)}
+\item{effect}{Retained for compatibility. Unused while paused.}
+\item{n1}{Retained for compatibility. Unused while paused.}
+\item{n2}{Retained for compatibility. Unused while paused.}
+\item{alpha}{Retained for compatibility. Unused while paused.}
+\item{k}{Retained for compatibility. Unused while paused.}
 }
-\value{
-An object of class \code{ssm_power}
-}
-\description{
-Calculates power for comparing amplitudes between two independent groups
-}
-\examples{
-# Power to detect medium difference with 100 per group
-ssm_power_amplitude_diff(effect = 0.16, n1 = 100, n2 = 100)
-
-}
+\value{Stops with an error.}
+\description{Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.}

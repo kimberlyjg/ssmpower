@@ -83,7 +83,7 @@ test_that("ssm_effect_label validates type argument", {
 # Power table
 
 test_that("ssm_power_table returns correct structure", {
-  result <- ssm_power_table(effects = c(0.10, 0.20), ns = c(50, 100))
+  result <- ssm_power_table(effects = c(0.10, 0.20), ns = c(50, 100), type = "elevation")
   
   expect_s3_class(result, "ssm_power_table")
   expect_s3_class(result, "data.frame")
@@ -93,7 +93,7 @@ test_that("ssm_power_table returns correct structure", {
 
 
 test_that("ssm_power_table values are in valid range", {
-  result <- ssm_power_table()
+  result <- ssm_power_table(type = "elevation")
   
   # All power values should be between 0 and 1
   power_cols <- result[, -1]  # Remove Effect column
@@ -109,7 +109,7 @@ test_that("ssm_power_table works for elevation", {
 
 
 test_that("print.ssm_power_table works", {
-  result <- ssm_power_table()
+  result <- ssm_power_table(type = "elevation")
   expect_output(print(result), "SSM Power Table")
 })
 
@@ -127,7 +127,8 @@ test_that("ssm_sample_size_guide returns data frame invisibly", {
   result <- ssm_sample_size_guide()
   
   expect_s3_class(result, "data.frame")
-  expect_equal(nrow(result), 6)  # 3 amplitude + 3 elevation
+  expect_equal(nrow(result), 3)
+  expect_true(all(result$Type == "Elevation"))
 })
 
 
@@ -137,4 +138,9 @@ test_that("ssm_sample_size_guide respects power argument", {
   result_90 <- ssm_sample_size_guide(power = 0.90)
   
   expect_true(all(result_90$N_single > result_80$N_single))
+})
+
+test_that("tables never substitute elevation for amplitude", {
+  expect_error(ssm_power_table(), "temporarily paused")
+  expect_error(ssm_power_table(type = "amplitude"), "temporarily paused")
 })

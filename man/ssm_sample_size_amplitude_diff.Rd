@@ -2,7 +2,7 @@
 % Please edit documentation in R/ssm_sample_size.R
 \name{ssm_sample_size_amplitude_diff}
 \alias{ssm_sample_size_amplitude_diff}
-\title{Required Sample Size for Two-Group Amplitude Comparison}
+\title{Required Sample Size for Two-Group Amplitude Comparison (paused)}
 \usage{
 ssm_sample_size_amplitude_diff(
   effect,
@@ -13,27 +13,11 @@ ssm_sample_size_amplitude_diff(
 )
 }
 \arguments{
-\item{effect}{Expected amplitude difference}
-
-\item{power}{Target power (default: 0.80)}
-
-\item{alpha}{Significance level (default: 0.05)}
-
-\item{k}{Scaling constant (default: 0.41)}
-
-\item{ratio}{Allocation ratio n2/n1 (default: 1 for balanced)}
+\item{effect}{Retained for compatibility. Unused while paused.}
+\item{power}{Retained for compatibility. Unused while paused.}
+\item{alpha}{Retained for compatibility. Unused while paused.}
+\item{k}{Retained for compatibility. Unused while paused.}
+\item{ratio}{Retained for compatibility. Unused while paused.}
 }
-\value{
-An object of class \code{ssm_sample_size}
-}
-\description{
-Calculates sample size per group for comparing amplitudes between groups
-}
-\examples{
-# Balanced design
-ssm_sample_size_amplitude_diff(effect = 0.16, power = 0.80)
-
-# Unbalanced (2:1 ratio)
-ssm_sample_size_amplitude_diff(effect = 0.16, power = 0.80, ratio = 2)
-
-}
+\value{Stops with an error.}
+\description{Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.}

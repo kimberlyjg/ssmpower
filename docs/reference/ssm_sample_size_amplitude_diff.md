@@ -1,10 +1,10 @@
-# Required Sample Size for Two-Group Amplitude Comparison
+# Required Sample Size for Two-Group Amplitude Comparison (paused)
 
-Calculates sample size per group for comparing amplitudes between groups
+Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
 
 ## Usage
 
-``` r
+```r
 ssm_sample_size_amplitude_diff(
   effect,
   power = 0.8,
@@ -16,62 +16,12 @@ ssm_sample_size_amplitude_diff(
 
 ## Arguments
 
-- effect:
-
-  Expected amplitude difference
-
-- power:
-
-  Target power (default: 0.80)
-
-- alpha:
-
-  Significance level (default: 0.05)
-
-- k:
-
-  Scaling constant (default: 0.41)
-
-- ratio:
-
-  Allocation ratio n2/n1 (default: 1 for balanced)
+- `effect` Retained for compatibility. Unused while paused.
+- `power` Retained for compatibility. Unused while paused.
+- `alpha` Retained for compatibility. Unused while paused.
+- `k` Retained for compatibility. Unused while paused.
+- `ratio` Retained for compatibility. Unused while paused.
 
 ## Value
 
-An object of class `ssm_sample_size`
-
-## Examples
-
-``` r
-# Balanced design
-ssm_sample_size_amplitude_diff(effect = 0.16, power = 0.80)
-#> 
-#> SSM Sample Size Calculation
-#> ===========================
-#> Type:           amplitude_difference (two_sample)
-#> Effect size:    0.160
-#> Target power:   0.80
-#> Alpha:          0.050
-#> Test:           two-sided
-#> ---------------------------
-#> Required n1:    104
-#> Required n2:    104
-#> Total N:        208
-#> Achieved power: 0.8035
-
-# Unbalanced (2:1 ratio)
-ssm_sample_size_amplitude_diff(effect = 0.16, power = 0.80, ratio = 2)
-#> 
-#> SSM Sample Size Calculation
-#> ===========================
-#> Type:           amplitude_difference (two_sample)
-#> Effect size:    0.160
-#> Target power:   0.80
-#> Alpha:          0.050
-#> Test:           two-sided
-#> ---------------------------
-#> Required n1:    78
-#> Required n2:    155
-#> Total N:        233
-#> Achieved power: 0.8026
-```
+Stops with an error.

@@ -2,37 +2,16 @@
 % Please edit documentation in R/ssm_power.R
 \name{ssm_power_amplitude}
 \alias{ssm_power_amplitude}
-\title{Power for Single-Sample Amplitude Test}
+\title{Power for Single-Sample Amplitude Test (paused)}
 \usage{
 ssm_power_amplitude(effect, n, alpha = 0.05, k = 0.41, one_sided = TRUE)
 }
 \arguments{
-\item{effect}{Expected amplitude (effect size)}
-
-\item{n}{Sample size}
-
-\item{alpha}{Significance level (default: 0.05)}
-
-\item{k}{Scaling constant for SE (default: 0.41, empirically derived)}
-
-\item{one_sided}{Logical; use one-sided test? (default: TRUE, appropriate for amplitude)}
+\item{effect}{Retained for compatibility. Unused while paused.}
+\item{n}{Retained for compatibility. Unused while paused.}
+\item{alpha}{Retained for compatibility. Unused while paused.}
+\item{k}{Retained for compatibility. Unused while paused.}
+\item{one_sided}{Retained for compatibility. Unused while paused.}
 }
-\value{
-An object of class \code{ssm_power} containing power and input parameters
-}
-\description{
-Calculates statistical power for testing H0: amplitude = 0 vs H1: amplitude > 0
-}
-\examples{
-# Power to detect medium amplitude with n=100
-ssm_power_amplitude(effect = 0.16, n = 100)
-
-# Power curve across sample sizes
-sapply(c(50, 100, 150, 200), function(n) ssm_power_amplitude(0.15, n)$power)
-
-}
-\references{
-Zimmermann, J., & Wright, A. G. C. (2017). Beyond description in interpersonal
-construct validation: Methodological advances in the circumplex Structural
-Summary Approach. \emph{Assessment, 24}, 3-23.
-}
+\value{Stops with an error.}
+\description{Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.}

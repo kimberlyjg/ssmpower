@@ -34,23 +34,40 @@
   </div>
 </nav><div class="container template-news">
 <div class="row">
-  <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/kimberlyjg/ssmpower/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
-    </div>
-
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.0.0" id="ssmpower-100">ssmpower 1.0.0<a class="anchor" aria-label="anchor" href="#ssmpower-100"></a></h2>
-<ul><li>Initial CRAN release</li>
+  <main id="main" class="col-md-9"><h1 id="changelog">Changelog</h1>
+<h2 id="ssmpower-1209001-2026-12-30">ssmpower 1.2.0.9001 (2026-12-30)</h2>
+<ul>
+<li>Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.</li>
+<li>The four amplitude planning functions now stop with an explanation. For elevation tables, specify <code>type = "elevation"</code>. The sample size guide now covers elevation only.</li>
+<li>The displacement example for a 30-degree difference at amplitude 0.25 now matches the function output of 269 per group. Three other table entries now match the rounded-up sample sizes from the existing function. The displacement calculation is unchanged.</li>
+<li>Updated the bundled Shiny source and marked affected tutorials under review.</li>
+</ul>
+<h2 id="ssmpower-120">ssmpower 1.2.0</h2>
+<ul>
+<li>Updated package documentation to list all displacement functions</li>
+<li>Updated introduction vignette with displacement examples and correct install URL</li>
+<li>Added displacement vignette with comprehensive worked examples</li>
+<li>Added unequal group displacement functions to documentation</li>
+</ul>
+<h2 id="ssmpower-110">ssmpower 1.1.0</h2>
+<ul>
+<li>Added displacement power analysis functions (Study 2)</li>
+<li><code>ssm_power_displacement()</code> and <code>ssm_sample_size_displacement()</code> for equal groups</li>
+<li><code>ssm_power_displacement_diff()</code> and <code>ssm_sample_size_displacement_diff()</code> for unequal groups</li>
+<li><code>ssm_displacement_precision_table()</code> for SE reference</li>
+<li>Added displacement and two-group vignettes</li>
+<li>Added worked-example vignette with template reporting text</li>
+</ul>
+<h2 id="ssmpower-100">ssmpower 1.0.0</h2>
+<ul>
+<li>Initial CRAN release</li>
 <li>Power calculation functions for amplitude and elevation</li>
 <li>Sample size planning functions</li>
 <li>Support for single-sample and two-group designs</li>
-<li>Interactive Shiny app via <code><a href="../reference/run_app.html">run_app()</a></code>
-</li>
+<li>Interactive Shiny app via <code>run_app()</code></li>
 <li>Vignettes for introduction, power curves, and simulation validation</li>
-</ul></div>
-  </main></div>
+</ul>
+</main></div>
 
 
     <footer><div class="pkgdown-footer-left">

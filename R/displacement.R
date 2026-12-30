@@ -10,8 +10,7 @@
 #' where \eqn{k_\delta \approx 31°} based on empirical validation across
 #' multiple circumplex measures and independent samples (total N = 2,106).
 #'
-#' When amplitude is low (< 0.10), displacement becomes essentially
-#' indeterminate regardless of sample size.
+#' Low amplitude reduces precision. At zero amplitude the angle is undefined.
 #'
 #' @references
 #' Gilbert, K. J. (2025). Powering the circumplex: A practical guide to
@@ -217,8 +216,8 @@ ssm_sample_size_displacement <- function(delta_diff, amplitude, power = 0.80,
                                           two_group = TRUE) {
 
   if (amplitude < 0.10) {
-    warning("Amplitude < 0.10: displacement is unreliable regardless of sample size. ",
-            "Consider focusing on elevation instead, or verify amplitude >= 0.15 in prior research.")
+    warning("Amplitude < 0.10: displacement may be imprecise. ",
+            "Check sensitivity to the assumed amplitude.")
     if (amplitude < 0.05) {
       return(list(
         n = NA,
@@ -292,7 +291,7 @@ ssm_sample_size_displacement_diff <- function(delta_diff, amplitude, power = 0.8
                                                ratio = 1) {
 
   if (amplitude < 0.10) {
-    warning("Amplitude < 0.10: displacement is unreliable regardless of sample size")
+    warning("Amplitude < 0.10: displacement may be imprecise")
     if (amplitude < 0.05) return(list(n1 = NA, n2 = NA, n_total = NA))
   }
 

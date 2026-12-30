@@ -1,10 +1,10 @@
-# Required Sample Size for Amplitude Test
+# Required Sample Size for Amplitude Test (paused)
 
-Calculates sample size needed to achieve target power for amplitude test
+Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
 
 ## Usage
 
-``` r
+```r
 ssm_sample_size_amplitude(
   effect,
   power = 0.8,
@@ -16,74 +16,12 @@ ssm_sample_size_amplitude(
 
 ## Arguments
 
-- effect:
-
-  Expected amplitude
-
-- power:
-
-  Target power (default: 0.80)
-
-- alpha:
-
-  Significance level (default: 0.05)
-
-- k:
-
-  Scaling constant (default: 0.41)
-
-- one_sided:
-
-  Use one-sided test? (default: TRUE)
+- `effect` Retained for compatibility. Unused while paused.
+- `power` Retained for compatibility. Unused while paused.
+- `alpha` Retained for compatibility. Unused while paused.
+- `k` Retained for compatibility. Unused while paused.
+- `one_sided` Retained for compatibility. Unused while paused.
 
 ## Value
 
-An object of class `ssm_sample_size` containing:
-
-- n:
-
-  Required sample size (ceiling)
-
-- n_exact:
-
-  Exact calculated sample size
-
-- achieved_power:
-
-  Actual power with ceiling n
-
-- target_power:
-
-  Requested power level
-
-## Examples
-
-``` r
-# Sample size for medium effect with 80% power
-ssm_sample_size_amplitude(effect = 0.16, power = 0.80)
-#> 
-#> SSM Sample Size Calculation
-#> ===========================
-#> Type:           amplitude (single_sample)
-#> Effect size:    0.160
-#> Target power:   0.80
-#> Alpha:          0.050
-#> Test:           one-sided
-#> ---------------------------
-#> Required n:     41
-#> Achieved power: 0.8034
-
-# Sample size for small effect with 90% power
-ssm_sample_size_amplitude(effect = 0.10, power = 0.90)
-#> 
-#> SSM Sample Size Calculation
-#> ===========================
-#> Type:           amplitude (single_sample)
-#> Effect size:    0.100
-#> Target power:   0.90
-#> Alpha:          0.050
-#> Test:           one-sided
-#> ---------------------------
-#> Required n:     144
-#> Achieved power: 0.9001
-```
+Stops with an error.

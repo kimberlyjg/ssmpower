@@ -1,119 +1,31 @@
-#' Power for Single-Sample Amplitude Test
+#' Power for Single-Sample Amplitude Test (paused)
 #'
-#' Calculates statistical power for testing H0: amplitude = 0 vs H1: amplitude > 0
+#' Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
 #'
-#' @param effect Expected amplitude (effect size)
-#' @param n Sample size
-#' @param alpha Significance level (default: 0.05)
-#' @param k Scaling constant for SE (default: 0.41, empirically derived)
-#' @param one_sided Logical; use one-sided test? (default: TRUE, appropriate for amplitude)
-#'
-#' @return An object of class \code{ssm_power} containing power and input parameters
-#'
-#' @references
-#' Zimmermann, J., & Wright, A. G. C. (2017). Beyond description in interpersonal
-#' construct validation: Methodological advances in the circumplex Structural
-#' Summary Approach. \emph{Assessment, 24}, 3-23.
-#'
-#' @examples
-#' # Power to detect medium amplitude with n=100
-#' ssm_power_amplitude(effect = 0.16, n = 100)
-#'
-#' # Power curve across sample sizes
-#' sapply(c(50, 100, 150, 200), function(n) ssm_power_amplitude(0.15, n)$power)
-#'
+#' @param effect Retained for compatibility. Unused while paused.
+#' @param n Retained for compatibility. Unused while paused.
+#' @param alpha Retained for compatibility. Unused while paused.
+#' @param k Retained for compatibility. Unused while paused.
+#' @param one_sided Retained for compatibility. Unused while paused.
+#' @return Stops with an error.
 #' @export
 ssm_power_amplitude <- function(effect, n, alpha = 0.05, k = 0.41, one_sided = TRUE) {
-
-  if (!is.numeric(effect) || length(effect) != 1 || effect <= 0) {
-    stop("effect must be a single positive number")
-  }
-  if (!is.numeric(n) || length(n) != 1 || n <= 0) {
-    stop("n must be a single positive number")
-  }
-  if (!is.numeric(alpha) || length(alpha) != 1 || alpha <= 0 || alpha >= 1) {
-    stop("alpha must be a single number between 0 and 1")
-  }
-
-  se <- k / sqrt(n)
-  z_effect <- effect / se
-
-  if (one_sided) {
-    z_crit <- stats::qnorm(1 - alpha)
-    power <- stats::pnorm(z_effect - z_crit)
-  } else {
-    z_crit <- stats::qnorm(1 - alpha/2)
-    power <- stats::pnorm(z_effect - z_crit) + stats::pnorm(-z_effect - z_crit)
-  }
-
-  result <- list(
-    power = power,
-    effect = effect,
-    n = n,
-    alpha = alpha,
-    k = k,
-    se = se,
-    one_sided = one_sided,
-    type = "amplitude",
-    design = "single_sample"
-  )
-  class(result) <- "ssm_power"
-  return(result)
+  .pause_amplitude_planning()
 }
 
-
-#' Power for Two-Group Amplitude Difference
+#' Power for Two-Group Amplitude Difference (paused)
 #'
-#' Calculates power for comparing amplitudes between two independent groups
+#' Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
 #'
-#' @param effect Expected amplitude difference
-#' @param n1 Sample size for group 1
-#' @param n2 Sample size for group 2 (default: same as n1)
-#' @param alpha Significance level (default: 0.05)
-#' @param k Scaling constant (default: 0.41)
-#'
-#' @return An object of class \code{ssm_power}
-#'
-#' @examples
-#' # Power to detect medium difference with 100 per group
-#' ssm_power_amplitude_diff(effect = 0.16, n1 = 100, n2 = 100)
-#'
+#' @param effect Retained for compatibility. Unused while paused.
+#' @param n1 Retained for compatibility. Unused while paused.
+#' @param n2 Retained for compatibility. Unused while paused.
+#' @param alpha Retained for compatibility. Unused while paused.
+#' @param k Retained for compatibility. Unused while paused.
+#' @return Stops with an error.
 #' @export
 ssm_power_amplitude_diff <- function(effect, n1, n2 = n1, alpha = 0.05, k = 0.41) {
-
-  if (!is.numeric(effect) || length(effect) != 1 || effect <= 0) {
-    stop("effect must be a single positive number")
-  }
-  if (!is.numeric(n1) || length(n1) != 1 || n1 <= 0) {
-    stop("n1 must be a single positive number")
-  }
-  if (!is.numeric(n2) || length(n2) != 1 || n2 <= 0) {
-    stop("n2 must be a single positive number")
-  }
-  if (!is.numeric(alpha) || length(alpha) != 1 || alpha <= 0 || alpha >= 1) {
-    stop("alpha must be a single number between 0 and 1")
-  }
-
-  se_diff <- k * sqrt(1/n1 + 1/n2)
-  z_effect <- effect / se_diff
-  z_crit <- stats::qnorm(1 - alpha/2)
-
-  power <- stats::pnorm(z_effect - z_crit) + stats::pnorm(-z_effect - z_crit)
-
-  result <- list(
-    power = power,
-    effect = effect,
-    n1 = as.integer(n1),
-    n2 = as.integer(n2),
-    alpha = alpha,
-    k = k,
-    se = se_diff,
-    one_sided = FALSE,
-    type = "amplitude_difference",
-    design = "two_sample"
-  )
-  class(result) <- "ssm_power"
-  return(result)
+  .pause_amplitude_planning()
 }
 
 

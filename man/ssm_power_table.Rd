@@ -16,7 +16,7 @@ ssm_power_table(
 
 \item{ns}{Vector of sample sizes}
 
-\item{type}{Either "amplitude" or "elevation"}
+\item{type}{Specify "elevation". Amplitude planning is temporarily paused.}
 
 \item{alpha}{Significance level (default: 0.05)}
 }
@@ -24,11 +24,11 @@ ssm_power_table(
 A data frame of class \code{ssm_power_table} with power values
 }
 \description{
-Creates a table of power values across effect sizes and sample sizes
+Creates an elevation power table. The former amplitude default stops with an error.
 }
 \examples{
 ssm_power_table(effects = c(0.10, 0.15, 0.20),
                 ns = c(50, 100, 150, 200),
-                type = "amplitude")
+                type = "elevation")
 
 }

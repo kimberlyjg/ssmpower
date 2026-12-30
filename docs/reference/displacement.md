@@ -11,8 +11,7 @@ Displacement precision is inversely proportional to amplitude:
 where \\k\_\delta \approx 31°\\ based on empirical validation across
 multiple circumplex measures and independent samples (total N = 2,106).
 
-When amplitude is low (\< 0.10), displacement becomes essentially
-indeterminate regardless of sample size.
+Low amplitude reduces precision. At zero amplitude the angle is undefined.
 
 ## References
 

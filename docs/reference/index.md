@@ -1,5 +1,8 @@
 # Package index
 
+> **December 30, 2026.** Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
+
+
 ## Package
 
 - [`ssmpower-package`](https://kimberlyjg.github.io/ssmpower/reference/ssmpower-package.md)
@@ -11,11 +14,11 @@
 Calculate statistical power for SSM parameters
 
 - [`ssm_power_amplitude()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_power_amplitude.md)
-  : Power for Single-Sample Amplitude Test
+  Temporarily paused
 - [`ssm_power_elevation()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_power_elevation.md)
   : Power for Single-Sample Elevation Test
 - [`ssm_power_amplitude_diff()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_power_amplitude_diff.md)
-  : Power for Two-Group Amplitude Difference
+  Temporarily paused
 - [`ssm_power_elevation_diff()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_power_elevation_diff.md)
   : Power for Two-Group Elevation Difference
 - [`ssm_power_table()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_power_table.md)
@@ -26,11 +29,11 @@ Calculate statistical power for SSM parameters
 Determine required sample sizes
 
 - [`ssm_sample_size_amplitude()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_sample_size_amplitude.md)
-  : Required Sample Size for Amplitude Test
+  Temporarily paused
 - [`ssm_sample_size_elevation()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_sample_size_elevation.md)
   : Required Sample Size for Elevation Test
 - [`ssm_sample_size_amplitude_diff()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_sample_size_amplitude_diff.md)
-  : Required Sample Size for Two-Group Amplitude Comparison
+  Temporarily paused
 - [`ssm_sample_size_elevation_diff()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_sample_size_elevation_diff.md)
   : Required Sample Size for Two-Group Elevation Comparison
 - [`ssm_sample_size_guide()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_sample_size_guide.md)

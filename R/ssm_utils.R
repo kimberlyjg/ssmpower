@@ -1,3 +1,9 @@
+.pause_amplitude_planning <- function() {
+  stop("Amplitude power and sample size calculations are temporarily paused. ",
+       "Please revisit earlier estimates. For elevation tables only, ",
+       "specify type = 'elevation'.", call. = FALSE)
+}
+
 #' Confidence Interval for Amplitude
 #'
 #' Calculates asymptotic confidence interval for amplitude (truncated at 0)
@@ -102,11 +108,11 @@ ssm_effect_label <- function(effect, type = c("amplitude", "elevation")) {
 
 #' Print Sample Size Quick Reference Guide
 #'
-#' Displays a formatted table of sample size requirements for common scenarios
+#' Displays single-sample and equal-group elevation requirements. Amplitude planning is paused.
 #'
 #' @param power Target power level (default: 0.80)
 #'
-#' @return Invisibly returns a data frame with the values
+#' @return Invisibly returns the single-sample elevation values.
 #'
 #' @examples
 #' ssm_sample_size_guide()
@@ -115,63 +121,26 @@ ssm_effect_label <- function(effect, type = c("amplitude", "elevation")) {
 #' @export
 ssm_sample_size_guide <- function(power = 0.80) {
 
-  cat("\n")
-  cat("============================================================\n")
-  cat("         SSM SAMPLE SIZE QUICK REFERENCE GUIDE\n")
-  cat(sprintf("                  (Power = %.0f%%, alpha = .05)\n", power * 100))
-  cat("============================================================\n")
-  cat("\n")
-  cat("Effect Size Benchmarks (Zimmermann & Wright, 2017)\n")
-  cat("------------------------------------------------------------\n")
-  cat("Amplitude:  Small = 0.10  |  Medium = 0.16  |  Large = 0.23\n")
-  cat("Elevation:  Small = 0.02  |  Medium = 0.11  |  Large = 0.27\n")
-  cat("\n")
-  cat("SINGLE-SAMPLE: Test if parameter differs from 0\n")
-  cat("------------------------------------------------------------\n")
-
-  amp_small <- ssm_sample_size_amplitude(0.10, power)$n
-  amp_med <- ssm_sample_size_amplitude(0.16, power)$n
-  amp_large <- ssm_sample_size_amplitude(0.23, power)$n
-
-  elev_small <- ssm_sample_size_elevation(0.02, power)$n
-  elev_med <- ssm_sample_size_elevation(0.11, power)$n
-  elev_large <- ssm_sample_size_elevation(0.27, power)$n
-
-  cat(sprintf("Amplitude:  n = %4d (small) | n = %3d (medium) | n = %3d (large)\n",
-              amp_small, amp_med, amp_large))
-  cat(sprintf("Elevation:  n = %4d (small) | n = %3d (medium) | n = %3d (large)\n",
-              elev_small, elev_med, elev_large))
-
-  cat("\n")
-  cat("TWO-GROUP: Test if parameters differ between groups\n")
-  cat("------------------------------------------------------------\n")
-
-  amp_diff_small <- ssm_sample_size_amplitude_diff(0.10, power)$n1
-  amp_diff_med <- ssm_sample_size_amplitude_diff(0.16, power)$n1
-  amp_diff_large <- ssm_sample_size_amplitude_diff(0.23, power)$n1
-
-  cat(sprintf("Amplitude:  n = %4d/grp (small) | n = %3d/grp (med) | n = %3d/grp (lg)\n",
-              amp_diff_small, amp_diff_med, amp_diff_large))
-  cat("============================================================\n")
-  cat("\n")
-
-  df <- data.frame(
-    Type = c("Amplitude", "Amplitude", "Amplitude", "Elevation", "Elevation", "Elevation"),
-    Effect = c("Small", "Medium", "Large", "Small", "Medium", "Large"),
-    Value = c(0.10, 0.16, 0.23, 0.02, 0.11, 0.27),
-    N_single = c(amp_small, amp_med, amp_large, elev_small, elev_med, elev_large)
-  )
+  effects <- c(0.02, 0.11, 0.27)
+  single <- vapply(effects, function(x) ssm_sample_size_elevation(x, power)$n, numeric(1))
+  groups <- vapply(effects, function(x) ssm_sample_size_elevation_diff(x, power)$n1, numeric(1))
+  cat("SSM SAMPLE SIZE QUICK REFERENCE GUIDE\n")
+  cat(sprintf("Elevation only (power = %.0f%%, alpha = .05, two-sided)\n", power * 100))
+  cat("Amplitude planning is temporarily paused.\n")
+  cat("SINGLE-SAMPLE n and TWO-GROUP n per group (equal groups)\n")
+  df <- data.frame(Type = "Elevation", Effect = c("Small", "Medium", "Large"),
+                   Value = effects, N_single = single)
+  print(cbind(df, N_per_group = groups), row.names = FALSE)
   invisible(df)
 }
 
-
 #' Generate Power Table
 #'
-#' Creates a table of power values across effect sizes and sample sizes
+#' Creates an elevation power table. The former amplitude default stops with an error.
 #'
 #' @param effects Vector of effect sizes
 #' @param ns Vector of sample sizes
-#' @param type Either "amplitude" or "elevation"
+#' @param type Specify "elevation". Amplitude planning is temporarily paused.
 #' @param alpha Significance level (default: 0.05)
 #'
 #' @return A data frame of class \code{ssm_power_table} with power values
@@ -179,7 +148,7 @@ ssm_sample_size_guide <- function(power = 0.80) {
 #' @examples
 #' ssm_power_table(effects = c(0.10, 0.15, 0.20),
 #'                 ns = c(50, 100, 150, 200),
-#'                 type = "amplitude")
+#'                 type = "elevation")
 #'
 #' @export
 ssm_power_table <- function(effects = c(0.10, 0.15, 0.20, 0.25),
@@ -188,15 +157,15 @@ ssm_power_table <- function(effects = c(0.10, 0.15, 0.20, 0.25),
                             alpha = 0.05) {
 
   type <- match.arg(type)
-  power_func <- if (type == "amplitude") ssm_power_amplitude else ssm_power_elevation
+  if (type == "amplitude") .pause_amplitude_planning()
 
   power_mat <- matrix(NA, nrow = length(effects), ncol = length(ns))
-  rownames(power_mat) <- paste0("a=", effects)
+  rownames(power_mat) <- paste0("e=", effects)
   colnames(power_mat) <- paste0("n=", ns)
 
   for (i in seq_along(effects)) {
     for (j in seq_along(ns)) {
-      power_mat[i, j] <- round(power_func(effects[i], ns[j], alpha)$power, 3)
+      power_mat[i, j] <- round(ssm_power_elevation(effects[i], ns[j], alpha)$power, 3)
     }
   }
 

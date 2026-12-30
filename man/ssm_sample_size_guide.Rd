@@ -10,10 +10,10 @@ ssm_sample_size_guide(power = 0.8)
 \item{power}{Target power level (default: 0.80)}
 }
 \value{
-Invisibly returns a data frame with the values
+Invisibly returns the single-sample elevation values.
 }
 \description{
-Displays a formatted table of sample size requirements for common scenarios
+Displays single-sample and equal-group elevation requirements. Amplitude planning is paused.
 }
 \examples{
 ssm_sample_size_guide()

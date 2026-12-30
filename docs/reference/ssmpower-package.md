@@ -1,5 +1,8 @@
 # ssmpower: Power Analysis for the Structural Summary Method
 
+> **December 30, 2026.** Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.
+
+
 The ssmpower package provides tools for power analysis and sample size
 planning for Structural Summary Method (SSM) analyses of circumplex
 data.
@@ -9,13 +12,13 @@ data.
 **Power Calculation:**
 
 - [`ssm_power_amplitude()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_power_amplitude.md):
-  Power for single-sample amplitude test
+  Temporarily paused
 
 - [`ssm_power_elevation()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_power_elevation.md):
   Power for single-sample elevation test
 
 - [`ssm_power_amplitude_diff()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_power_amplitude_diff.md):
-  Power for two-group amplitude comparison
+  Temporarily paused
 
 - [`ssm_power_elevation_diff()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_power_elevation_diff.md):
   Power for two-group elevation comparison
@@ -23,13 +26,13 @@ data.
 **Sample Size Planning:**
 
 - [`ssm_sample_size_amplitude()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_sample_size_amplitude.md):
-  Required n for amplitude test
+  Temporarily paused
 
 - [`ssm_sample_size_elevation()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_sample_size_elevation.md):
   Required n for elevation test
 
 - [`ssm_sample_size_amplitude_diff()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_sample_size_amplitude_diff.md):
-  Required n per group for amplitude comparison
+  Temporarily paused
 
 - [`ssm_sample_size_elevation_diff()`](https://kimberlyjg.github.io/ssmpower/reference/ssm_sample_size_elevation_diff.md):
   Required n per group for elevation comparison

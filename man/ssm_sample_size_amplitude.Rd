@@ -2,7 +2,7 @@
 % Please edit documentation in R/ssm_sample_size.R
 \name{ssm_sample_size_amplitude}
 \alias{ssm_sample_size_amplitude}
-\title{Required Sample Size for Amplitude Test}
+\title{Required Sample Size for Amplitude Test (paused)}
 \usage{
 ssm_sample_size_amplitude(
   effect,
@@ -13,33 +13,11 @@ ssm_sample_size_amplitude(
 )
 }
 \arguments{
-\item{effect}{Expected amplitude}
-
-\item{power}{Target power (default: 0.80)}
-
-\item{alpha}{Significance level (default: 0.05)}
-
-\item{k}{Scaling constant (default: 0.41)}
-
-\item{one_sided}{Use one-sided test? (default: TRUE)}
+\item{effect}{Retained for compatibility. Unused while paused.}
+\item{power}{Retained for compatibility. Unused while paused.}
+\item{alpha}{Retained for compatibility. Unused while paused.}
+\item{k}{Retained for compatibility. Unused while paused.}
+\item{one_sided}{Retained for compatibility. Unused while paused.}
 }
-\value{
-An object of class \code{ssm_sample_size} containing:
-\describe{
-\item{n}{Required sample size (ceiling)}
-\item{n_exact}{Exact calculated sample size}
-\item{achieved_power}{Actual power with ceiling n}
-\item{target_power}{Requested power level}
-}
-}
-\description{
-Calculates sample size needed to achieve target power for amplitude test
-}
-\examples{
-# Sample size for medium effect with 80\% power
-ssm_sample_size_amplitude(effect = 0.16, power = 0.80)
-
-# Sample size for small effect with 90\% power
-ssm_sample_size_amplitude(effect = 0.10, power = 0.90)
-
-}
+\value{Stops with an error.}
+\description{Amplitude power and sample size planning is temporarily paused for both single-sample and two-group designs. The single-sample test can overestimate power and underestimate the required sample size. Two-group estimates are under review. Please revisit any plans based on earlier estimates.}

@@ -14,17 +14,17 @@ planning for Structural Summary Method (SSM) analyses of circumplex data.
 
 \strong{Power Calculation:}
 \itemize{
-\item \code{\link[=ssm_power_amplitude]{ssm_power_amplitude()}}: Power for single-sample amplitude test
+\item \code{\link[=ssm_power_amplitude]{ssm_power_amplitude()}}: Temporarily paused
 \item \code{\link[=ssm_power_elevation]{ssm_power_elevation()}}: Power for single-sample elevation test
-\item \code{\link[=ssm_power_amplitude_diff]{ssm_power_amplitude_diff()}}: Power for two-group amplitude comparison
+\item \code{\link[=ssm_power_amplitude_diff]{ssm_power_amplitude_diff()}}: Temporarily paused
 \item \code{\link[=ssm_power_elevation_diff]{ssm_power_elevation_diff()}}: Power for two-group elevation comparison
 }
 
 \strong{Sample Size Planning:}
 \itemize{
-\item \code{\link[=ssm_sample_size_amplitude]{ssm_sample_size_amplitude()}}: Required n for amplitude test
+\item \code{\link[=ssm_sample_size_amplitude]{ssm_sample_size_amplitude()}}: Temporarily paused
 \item \code{\link[=ssm_sample_size_elevation]{ssm_sample_size_elevation()}}: Required n for elevation test
-\item \code{\link[=ssm_sample_size_amplitude_diff]{ssm_sample_size_amplitude_diff()}}: Required n per group for amplitude comparison
+\item \code{\link[=ssm_sample_size_amplitude_diff]{ssm_sample_size_amplitude_diff()}}: Temporarily paused
 \item \code{\link[=ssm_sample_size_elevation_diff]{ssm_sample_size_elevation_diff()}}: Required n per group for elevation comparison
 \item \code{\link[=ssm_sample_size_guide]{ssm_sample_size_guide()}}: Quick reference table
 }
@@ -39,7 +39,7 @@ planning for Structural Summary Method (SSM) analyses of circumplex data.
 \itemize{
 \item \code{\link[=ssm_ci_amplitude]{ssm_ci_amplitude()}}, \code{\link[=ssm_ci_elevation]{ssm_ci_elevation()}}: Confidence intervals
 \item \code{\link[=ssm_effect_label]{ssm_effect_label()}}: Interpret effect sizes
-\item \code{\link[=ssm_power_table]{ssm_power_table()}}: Generate power tables
+\item \code{\link[=ssm_power_table]{ssm_power_table()}}: Generate elevation power tables
 }
 }
 

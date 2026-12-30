@@ -6,17 +6,17 @@
 #' @section Main Functions:
 #'
 #' **Power Calculation:**
-#' - [ssm_power_amplitude()]: Power for single-sample amplitude test
+#' - [ssm_power_amplitude()]: Temporarily paused
 #' - [ssm_power_elevation()]: Power for single-sample elevation test
-#' - [ssm_power_amplitude_diff()]: Power for two-group amplitude comparison
+#' - [ssm_power_amplitude_diff()]: Temporarily paused
 #' - [ssm_power_elevation_diff()]: Power for two-group elevation comparison
 #' - [ssm_power_displacement()]: Power for two-group displacement comparison
 #' - [ssm_power_displacement_diff()]: Power for displacement comparison (unequal groups)
 #'
 #' **Sample Size Planning:**
-#' - [ssm_sample_size_amplitude()]: Required n for amplitude test
+#' - [ssm_sample_size_amplitude()]: Temporarily paused
 #' - [ssm_sample_size_elevation()]: Required n for elevation test
-#' - [ssm_sample_size_amplitude_diff()]: Required n per group for amplitude comparison
+#' - [ssm_sample_size_amplitude_diff()]: Temporarily paused
 #' - [ssm_sample_size_elevation_diff()]: Required n per group for elevation comparison
 #' - [ssm_sample_size_displacement()]: Required n per group for displacement comparison
 #' - [ssm_sample_size_displacement_diff()]: Required n for displacement (unequal groups)
@@ -30,7 +30,7 @@
 #' **Utilities:**
 #' - [ssm_ci_amplitude()], [ssm_ci_elevation()]: Confidence intervals
 #' - [ssm_effect_label()]: Interpret effect sizes
-#' - [ssm_power_table()]: Generate power tables
+#' - [ssm_power_table()]: Generate elevation power tables
 #'
 #' @section Scaling Constants:
 #' The package uses empirically-derived scaling constants for standard errors:
@@ -59,8 +59,7 @@
 #' Displacement precision depends inversely on amplitude:
 #' \deqn{SE(\delta) = k_\delta / (a \times \sqrt{n})}
 #'
-#' When amplitude is low (< 0.10), displacement becomes essentially
-#' indeterminate regardless of sample size. See \code{vignette("displacement")}
+#' Low amplitude reduces precision. At zero amplitude the angle is undefined. See \code{vignette("displacement")}
 #' for details and worked examples.
 #'
 #' @references

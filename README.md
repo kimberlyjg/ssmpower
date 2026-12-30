@@ -7,6 +7,8 @@
 >
 > Please pause use of the amplitude power and sample size estimates in ssmpower and the Shiny calculator. For a single-sample test of zero amplitude, the current method can overestimate power and underestimate the required sample size. I am also checking the two-group amplitude calculations and recommend setting those estimates aside as a precaution. If you used either calculation to plan a study, please revisit your target sample size and expected power before relying on that plan.
 
+As of December 30, the GitHub version blocks both amplitude calculations. Earlier installations can still return estimates. Elevation and displacement calculations remain available.
+
 ## Overview
 
 **ssmpower** provides power analysis and sample size planning for Structural Summary Method (SSM) analyses of circumplex data. It implements the methods described in:
@@ -26,15 +28,12 @@ devtools::install_github("kimberlyjg/ssmpower")
 ```r
 library(ssmpower)
 
-# How many participants do I need?
-ssm_sample_size_amplitude(effect = 0.16, power = 0.80)
-#> n = 41 for 80% power
+# Single-sample elevation planning
+ssm_sample_size_elevation(effect = 0.11, power = 0.80)
+ssm_power_elevation(effect = 0.11, n = 100)
 
-# What's my power with N = 100?
-ssm_power_amplitude(effect = 0.16, n = 100)
-#> Power = 0.95
-
-# Print a quick reference guide
+# Elevation only. Omitting type previously requested amplitude.
+ssm_power_table(type = "elevation")
 ssm_sample_size_guide()
 
 # Launch the interactive web app
@@ -56,25 +55,17 @@ Based on Zimmermann & Wright (2017):
 | Amplitude | 0.10  | 0.16   | 0.23  |
 | Elevation | 0.02  | 0.11   | 0.27  |
 
-## Sample Sizes for 80% Power
-
-| Design | Parameter | Small | Medium | Large |
-|--------|-----------|-------|--------|-------|
-| Single sample | Amplitude | 104 | 41 | 20 |
-| Single sample | Elevation | 7064 | 234 | 39 |
-| Two groups (per group) | Amplitude | 264 | 104 | 50 |
-
 ## Displacement Power Analysis
 
 Displacement precision depends critically on amplitude:
 
 $$SE(\delta) = \frac{31°}{a \times \sqrt{n}}$$
 
-When amplitude is low (< 0.15), displacement becomes unreliable regardless of sample size.
+Low amplitude increases uncertainty in the angle. At zero amplitude the angle is undefined.
 ```r
 # Sample size for 30° displacement difference
 ssm_sample_size_displacement(delta_diff = 30, amplitude = 0.25)
-#> n = 54 per group
+#> n = 269 per group (80% power, alpha = .05, equal groups)
 
 # Unequal groups (75/25 clinical vs community split)
 ssm_sample_size_displacement_diff(delta_diff = 30, amplitude = 0.25, ratio = 3)
@@ -88,9 +79,9 @@ ssm_displacement_precision_table()
 | Amplitude | Δδ = 20° | Δδ = 22.5° | Δδ = 30° | Δδ = 45° |
 |-----------|----------|------------|----------|----------|
 | 0.15      | 1677     | 1325       | 745      | 332      |
-| 0.20      | 943      | 745        | 419      | 187      |
+| 0.20      | 943      | 745        | 420      | 187      |
 | 0.25      | 604      | 477        | 269      | 120      |
-| 0.30      | 419      | 332        | 187      | 84       |
+| 0.30      | 420      | 332        | 187      | 83       |
 | 0.40      | 236      | 187        | 105      | 47       |
 | 0.50      | 151      | 120        | 68       | 30       |
 
@@ -100,13 +91,13 @@ ssm_displacement_precision_table()
 
 | Function | Purpose |
 |----------|---------|
-| `ssm_power_amplitude()` | Power for amplitude tests |
+| `ssm_power_amplitude()` | Paused |
 | `ssm_power_elevation()` | Power for elevation tests |
-| `ssm_sample_size_amplitude()` | Sample size for amplitude tests |
+| `ssm_sample_size_amplitude()` | Paused |
 | `ssm_sample_size_elevation()` | Sample size for elevation tests |
-| `ssm_power_amplitude_diff()` | Power for two-group amplitude comparisons |
+| `ssm_power_amplitude_diff()` | Paused |
 | `ssm_power_elevation_diff()` | Power for two-group elevation comparisons |
-| `ssm_sample_size_amplitude_diff()` | Sample size for two-group amplitude |
+| `ssm_sample_size_amplitude_diff()` | Paused |
 | `ssm_sample_size_elevation_diff()` | Sample size for two-group elevation |
 
 ### Displacement
@@ -125,9 +116,9 @@ ssm_displacement_precision_table()
 |----------|---------|
 | `ssm_analyze()` | Full SSM analysis with bootstrap CIs |
 | `ssm_parameters()` | Calculate SSM parameters from octant scores |
-| `ssm_sample_size_guide()` | Quick reference table |
+| `ssm_sample_size_guide()` | Elevation reference table |
 | `ssm_effect_label()` | Interpret effect size magnitude |
-| `ssm_power_table()` | Generate power tables |
+| `ssm_power_table()` | Elevation tables only (specify type = "elevation") |
 | `run_app()` | Launch interactive Shiny calculator |
 
 ## Citation
