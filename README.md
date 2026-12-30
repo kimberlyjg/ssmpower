@@ -3,6 +3,10 @@
 [![R-CMD-check](https://github.com/kimberlyjg/ssmpower/workflows/R-CMD-check/badge.svg)](https://github.com/kimberlyjg/ssmpower/actions)
 <!-- badges: end -->
 
+> **Amplitude planning notice · December 29, 2026**
+>
+> Please pause use of the amplitude power and sample size estimates in ssmpower and the Shiny calculator. For a single-sample test of zero amplitude, the current method can overestimate power and underestimate the required sample size. I am also checking the two-group amplitude calculations and recommend setting those estimates aside as a precaution. If you used either calculation to plan a study, please revisit your target sample size and expected power before relying on that plan.
+
 ## Overview
 
 **ssmpower** provides power analysis and sample size planning for Structural Summary Method (SSM) analyses of circumplex data. It implements the methods described in:
